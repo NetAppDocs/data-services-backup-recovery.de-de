@@ -4,7 +4,7 @@ permalink: prev-ontap-backup-onprem-azure.html
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
 summary: Ihre Umgebung vorbereiten und Backups lokaler ONTAP Volumes in Azure Blob Storage mit NetApp Backup and Recovery aktivieren. 
 ---
-= Sicherung lokaler ONTAP Daten in Azure Blob Storage mit NetApp Backup and Recovery
+= Backup lokaler ONTAP Daten in Azure Blob mit NetApp Backup and Recovery
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -59,6 +59,8 @@ Wenn Sie bereits einen Konsolen-Agenten in Ihrem Azure VNet oder vor Ort bereitg
 
 Wenn nicht, müssen Sie an einem dieser Standorte einen Konsolenagenten erstellen, um ONTAP -Daten im Azure Blob-Speicher zu sichern.  Sie können keinen Konsolenagenten verwenden, der bei einem anderen Cloud-Anbieter bereitgestellt wird.
 
+Für Backups in Azure Blob storage in Azure China (21Vianet) müssen Sie den Console agent im Standardmodus in einer Azure China-Region einsetzen. Ein Console agent, den Sie lokal, in einer kommerziellen Azure-Region oder in Azure Government installiert haben, kann keine Backups in Azure China erstellen.
+
 * https://docs.netapp.com/us-en/console-setup-admin/concept-connectors.html["Erfahren Sie mehr über Konsolenagenten"^]
 * https://docs.netapp.com/us-en/console-setup-admin/task-quick-start-connector-azure.html["Installieren eines Konsolen-Agents in Azure"^]
 * https://docs.netapp.com/us-en/console-setup-admin/task-quick-start-connector-on-prem.html["Installieren Sie einen Konsolenagenten in Ihren Räumlichkeiten"^]
@@ -78,7 +80,7 @@ Stellen Sie sicher, dass der Konsolenagent über die erforderlichen Netzwerkverb
 .Schritte
 . Stellen Sie sicher, dass das Netzwerk, in dem der Konsolenagent installiert ist, die folgenden Verbindungen ermöglicht:
 +
-** Eine HTTPS-Verbindung über Port 443 zu NetApp Backup and Recovery und zu Ihrem Blob-Objektspeicher(https://docs.netapp.com/us-en/console-setup-admin/task-set-up-networking-azure.html#endpoints-contacted-for-day-to-day-operations["siehe Liste der Endpunkte"^] )
+** Eine HTTPS-Verbindung über Port 443 zu NetApp Backup and Recovery und zu Ihrem Blob-Objektspeicher (https://docs.netapp.com/us-en/console-setup-admin/task-set-up-networking-azure.html#endpoints-contacted-for-day-to-day-operations["siehe Liste der Endpunkte"^]). Für Azure China muss der Console-Agent auch  `*.chinacloudapi.cn` erreichen, einschließlich  `login.chinacloudapi.cn` und  `management.chinacloudapi.cn`.
 ** Eine HTTPS-Verbindung über Port 443 zu Ihrem ONTAP Cluster-Management-LIF
 ** Damit NetApp Backup and Recovery Search & Restore funktioniert, muss Port 1433 für die Kommunikation zwischen dem Console Agent und den Azure Synapse SQL Services geöffnet sein.
 ** Für Azure- und Azure Government-Bereitstellungen sind zusätzliche Regeln für eingehende Sicherheitsgruppen erforderlich. Sehen https://docs.netapp.com/us-en/console-setup-admin/reference-ports-azure.html["Regeln für den Konsolen-Agent in Azure"^] für Details.
@@ -182,7 +184,9 @@ Sie müssen die Lizenzanforderungen sowohl für Azure als auch für die Konsole 
 
 *Unterstützte Regionen*
 
-Sie können Sicherungen von lokalen Systemen in Azure Blob in allen Regionen erstellen, einschließlich Azure Government-Regionen.  Sie geben die Region an, in der die Sicherungen gespeichert werden, wenn Sie den Dienst einrichten.
+Sie können Backups von lokalen Systemen in Azure Blob in allen kommerziellen Azure-Regionen und Azure Government-Regionen erstellen. Die Region, in der die Backups gespeichert werden sollen, legen Sie bei der Einrichtung des Dienstes fest.
+
+Sie können auch Backups in Azure Blob in Azure China (21Vianet)-Regionen (China East, China East 2, China East 3, China North, China North 2 und China North 3) erstellen, wenn der Console agent in einer Azure China-Region eingesetzt ist. Der Console agent verwendet die Azure China-Endpunkte automatisch basierend auf seiner Region, und das Backup Storage-Konto wird in der Region von Console agent erstellt.
 
 
 
@@ -243,9 +247,9 @@ Sie müssen die folgenden Anforderungen auf dem System konfigurieren, das eine V
 
 Die folgenden ONTAP Cluster-Netzwerkanforderungen sind erforderlich:
 
-* Der ONTAP -Cluster initiiert für Sicherungs- und Wiederherstellungsvorgänge eine HTTPS-Verbindung über Port 443 vom Intercluster-LIF zum Azure Blob-Speicher.
+* Der ONTAP-Cluster initiiert über Port 443 eine HTTPS-Verbindung vom Intercluster-LIF zu Azure Blob Storage für Sicherungs- und Restore-Vorgänge. Für Azure China benötigt der Intercluster-LIF ausgehenden Zugriff auf Port 443 zu `<storage_account>.blob.core.chinacloudapi.cn`. Wenn das LIF über keinen ausgehenden Pfad verfügt, schlagen Sicherungen bei der Objektspeicherüberprüfung mit dem Fehler „Verbindungs-Zeitüberschreitung“ fehl.
 +
-ONTAP liest und schreibt Daten in den und aus dem Objektspeicher. Der Objektspeicher wird nie initiiert, er reagiert nur.
+ONTAP liest und schreibt Daten in und aus dem Objektspeicher. Der Objektspeicher initiiert niemals Verbindungen. Er antwortet lediglich.
 
 * ONTAP erfordert eine eingehende Verbindung vom Konsolenagenten zum Cluster-Management-LIF.  Der Konsolenagent kann sich in einem Azure VNet befinden.
 * Auf jedem ONTAP Knoten, der die zu sichernden Volumes hostet, ist ein Intercluster-LIF erforderlich.  Das LIF muss mit dem _IPspace_ verknüpft sein, den ONTAP für die Verbindung mit dem Objektspeicher verwenden soll. https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html["Erfahren Sie mehr über IPspaces"^] .
@@ -508,7 +512,7 @@ Um eine Richtlinie zu erstellen, wählen Sie *Neue Richtlinie erstellen* und geh
 [[review-your-selections]]
 === Überprüfen Sie Ihre Auswahl
 
-Dies ist die Gelegenheit, Ihre Auswahl zu überprüfen und gegebenenfalls Anpassungen vorzunehmen.
+Überprüfung Ihrer Auswahl und gegebenenfalls erforderliche Anpassungen.
 
 .Schritte
 . Überprüfen Sie Ihre Auswahl auf der Überprüfungsseite.

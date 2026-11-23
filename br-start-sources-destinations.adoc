@@ -50,6 +50,7 @@ NOTE: Wasabi ist derzeit der einzige qualifizierte S3-kompatible Objektspeichera
 | Cloud Volumes ONTAP in AWS  a| 
 * Cloud Volumes ONTAP in AWS
 * On-Premises- ONTAP -System
+* Amazon FSx for NetApp ONTAP (nur Kubernetes-Workloads)
 
 | Amazon S3 
 
@@ -86,7 +87,11 @@ NOTE: Wasabi ist derzeit der einzige qualifizierte S3-kompatible Objektspeichera
 | Google Cloud NetApp Volumes Flex (nur für Oracle Database und VMware Workloads) | Google Cloud NetApp Volumes Flex | Google Cloud-Speicher 
 
 
-| Amazon FSx for NetApp ONTAP (nur für Microsoft SQL Server-, Oracle Database- und VMware-Workloads) | Cloud Volumes ONTAP in AWS | Amazon S3 (nur von Cloud Volumes ONTAP) 
+| Amazon FSx for NetApp ONTAP (nur Microsoft SQL Server, Oracle Database, VMware und Kubernetes Workloads)  a| 
+* Cloud Volumes ONTAP in AWS
+* Amazon FSx for NetApp ONTAP in derselben oder einer anderen AWS-Region (nur Kubernetes-Workloads)
+
+| Amazon S3 (nur von Cloud Volumes ONTAP; nicht verfügbar für Kubernetes Workloads) 
 |===
 
 NOTE: Verweise auf „On-Premises ONTAP System“ umfassen FAS, AFF und ONTAP Select Systeme.

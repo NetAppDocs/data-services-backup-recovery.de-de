@@ -4,7 +4,7 @@ permalink: prev-ontap-backup-cvo-azure.html
 keywords: backing up, back up, backup, backup application data, Amazon Web services, AWS, NetApp Backup and Recovery, Oracle database, Microsoft SQL Server database, SAP HANA database 
 summary: Das Sichern von Cloud Volumes ONTAP Volumes in Azure Blob storage mit NetApp Backup and Recovery umfasst die Überprüfung der Anforderungen, das Aktivieren des Dienstes und das Aktivieren von Backups auf Volumes. 
 ---
-= Sicherung von Cloud Volumes ONTAP in Azure Blob Storage mit NetApp Backup und Recovery
+= Backup von Cloud Volumes ONTAP in Azure Blob mit NetApp Backup and Recovery
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -32,10 +32,12 @@ Optional können Sie auch über die öffentliche oder private Verbindung eine Ve
 
 image:diagram_cloud_backup_cvo_azure.png["Ein Diagramm, das zeigt, wie NetApp Backup and Recovery mit den Volumes auf den Quellsystemen und dem Zielspeicher kommuniziert, auf dem sich die Sicherungsdateien befinden."]
 
-Unterstützte ONTAP-Versionen:: Erforderlich ist mindestens ONTAP 9.8; ONTAP 9.8P13 und höher wird empfohlen. ONTAP 9.16.1 oder höher ist erforderlich, wenn Microsoft Entra ID Authentifizierung für Azure Objektspeicher verwendet wird.
-Unterstützte Azure-Regionen:: NetApp Backup and Recovery wird in allen Azure-Regionen unterstützt, einschließlich der Azure Government-Regionen.
+Unterstützte ONTAP-Versionen:: Mindestens ONTAP 9.8; ONTAP 9.8P13 oder höher wird empfohlen. ONTAP 9.16.1 oder höher ist erforderlich, wenn Sie die Microsoft Entra ID Authentifizierung für Azure Objektspeicher verwenden.
+Unterstützte Azure-Regionen:: NetApp Backup and Recovery wird in allen kommerziellen Azure Regionen und Azure Government Regionen unterstützt.
 +
 --
+NetApp Backup and Recovery wird auch in Azure China (21Vianet) Regionen unterstützt, wenn der Console Agent in einer Azure China Region (China East, China East 2, China East 3, China North, China North 2 oder China North 3) eingesetzt wird. Der Console Agent verwendet automatisch die Azure China Endpunkte für Management, Sign-In und Blob Storage basierend auf seiner Region. Ein Console Agent in einer anderen Azure Cloud kann keine Backups in Azure China erstellen. Einzelheiten zu den Anforderungen an den Console Agent in Azure China enthält <<Vorbereiten Ihres Konsolenagenten>>.
+
 Standardmäßig stellt NetApp Backup and Recovery den Blob-Container zur Kostenoptimierung mit lokaler Redundanz (LRS) bereit.  Sie können diese Einstellung nach der Aktivierung von NetApp Backup and Recovery in Zonenredundanz (ZRS) ändern, wenn Sie sicherstellen möchten, dass Ihre Daten zwischen verschiedenen Zonen repliziert werden.  Siehe die Microsoft-Anweisungen für https://learn.microsoft.com/en-us/azure/storage/common/redundancy-migration?tabs=portal["Ändern der Replikation Ihres Speicherkontos"^] .
 
 --
@@ -78,6 +80,8 @@ Wenn Ihre Umgebung diese Anforderungen erfüllt, können Sie `Entra ID` in jedem
 == Vorbereiten Ihres Konsolenagenten
 
 Der Konsolen-Agent kann in einer Azure-Region mit vollständigem oder eingeschränktem Internetzugang („Standard“- oder „eingeschränkter“ Modus) installiert werden. https://docs.netapp.com/us-en/console-setup-admin/concept-modes.html["Weitere Informationen finden Sie unter Bereitstellungsmodi der NetApp Console."^] .
+
+Für Backups in Azure China muss der Console agent in einer Azure China-Region im Standardmodus eingesetzt werden (der eingeschränkte Modus wird nicht unterstützt). Ausgehende HTTPS-Verbindungen (Port 443) vom Console agent zu `*.chinacloudapi.cn` müssen zusätzlich zu den anderen Endpunkten, die der Console agent benötigt, zugelassen werden, einschließlich `login.chinacloudapi.cn` und `management.chinacloudapi.cn`.
 
 * https://docs.netapp.com/us-en/console-setup-admin/concept-connectors.html["Erfahren Sie mehr über Konsolenagenten"^]
 * https://docs.netapp.com/us-en/console-setup-admin/task-quick-start-connector-azure.html["Bereitstellen eines Konsolen-Agenten in Azure im Standardmodus (vollständiger Internetzugang)"^]
@@ -278,7 +282,7 @@ Sie können auch<<API-Befehle anzeigen>> im Überprüfungsschritt, damit Sie den
 +
 Wenn das Azure-Ziel für Ihre Sicherungen als System auf der Seite *Systeme* vorhanden ist, können Sie den ONTAP Cluster auf den Azure Blob-Objektspeicher ziehen.
 
-** Wählen Sie in der Leiste „Sichern und Wiederherstellen“ *Volumes* aus.  Wählen Sie auf der Registerkarte „Volumes“ die Option „Aktionen“ aus.image:icon-action.png["Symbol „Aktionen“"] und wählen Sie *Sicherung aktivieren* für ein einzelnes Volume (für das die Replikation oder Sicherung in den Objektspeicher noch nicht aktiviert ist).
+** Die Auswahl erfolgt in der Leiste Backup and Recovery über *Volumes*. Auf der Registerkarte *Volumes* erfolgt für ein einzelnes Volume, für das noch keine Replikation oder Sicherung in Objektspeicher aktiviert ist, die Auswahl des Symbols *Actions* image:icon-action.png["Symbol „Aktionen“"] und anschließend von *Activate Backup*.
 
 
 +
@@ -314,7 +318,7 @@ Wenn auf die von Ihnen ausgewählten Volumes bereits Snapshot- oder Replikations
 . Wählen Sie auf der Seite „Volumes auswählen“ das oder die Volumes aus, die Sie schützen möchten.
 +
 ** Filtern Sie die Zeilen optional, um nur Datenträger mit bestimmten Datenträgertypen, Stilen usw. anzuzeigen und so die Auswahl zu vereinfachen.
-** Nachdem Sie das erste Volume ausgewählt haben, können Sie alle FlexVol -Volumes auswählen.  (FlexGroup -Volumes können jeweils nur einzeln ausgewählt werden.)  Um alle vorhandenen FlexVol Volumes zu sichern, markieren Sie zuerst ein Volume und aktivieren Sie dann das Kontrollkästchen in der Titelzeile.
+** Nachdem Sie das erste Volume ausgewählt haben, können Sie alle FlexVol Volumes auswählen. (FlexGroup Volumes können jeweils nur einzeln ausgewählt werden.) Zum Sichern aller vorhandenen FlexVol Volumes kann zunächst ein Volume und anschließend das Kontrollkästchen in der Titelzeile ausgewählt werden.
 ** Um einzelne Volumes zu sichern, aktivieren Sie das Kontrollkästchen für jedes Volume.
 
 
@@ -342,7 +346,7 @@ NOTE: Wenn die von Ihnen ausgewählten Volumes andere Snapshot- und Replikations
 .Schritte
 . Auf der Seite *Backup-Strategie definieren* stehen eine oder alle der folgenden Optionen zur Auswahl. Alle drei sind standardmäßig ausgewählt:
 +
-** *Lokale Snapshots*: Wenn Sie eine Replikation oder Sicherung im Objektspeicher durchführen, müssen lokale Snapshots erstellt werden.
+** *Lokale Snapshots*: Wenn Sie eine Replizierung oder Sicherung in einem Objektspeicher durchführen, müssen lokale Snapshots erstellt werden.
 ** *Replikation*: Erstellt replizierte Volumes auf einem anderen ONTAP Speichersystem.
 ** *Backup*: Sichert Volumes im Objektspeicher.
 
@@ -410,7 +414,7 @@ TIP: Zum Schutz Ihrer Sicherungsdateien vor Änderungen oder Löschung ist zu pr
 
 
 
-** *Verschlüsselungsschlüssel*: Wenn Sie ein neues Azure-Speicherkonto erstellt haben, geben Sie die Informationen zum Verschlüsselungsschlüssel ein, die Sie vom Anbieter erhalten haben.  Wählen Sie, ob Sie die standardmäßigen Azure-Verschlüsselungsschlüssel verwenden oder Ihre eigenen, vom Kunden verwalteten Schlüssel aus Ihrem Azure-Konto auswählen möchten, um die Verschlüsselung Ihrer Daten zu verwalten.
+** *Verschlüsselungsschlüssel*: Wenn Sie ein neues Azure-Speicherkonto erstellt haben, geben Sie die vom Anbieter bereitgestellten Informationen zum Verschlüsselungsschlüssel ein. Sie legen fest, ob Sie die standardmäßigen Azure-Verschlüsselungsschlüssel verwenden oder eigene kundenseitig gemanagte Schlüssel aus Ihrem Azure-Konto auswählen, um die Verschlüsselung Ihrer Daten zu managen.
 +
 Wenn Sie Ihre eigenen, vom Kunden verwalteten Schlüssel verwenden möchten, geben Sie den Schlüsseltresor und die Schlüsselinformationen ein. https://docs.microsoft.com/en-us/azure/storage/common/customer-managed-keys-overview["Erfahren Sie, wie Sie Ihre eigenen Schlüssel verwenden"^] .
 
@@ -457,7 +461,7 @@ Um eine Richtlinie zu erstellen, wählen Sie *Neue Richtlinie erstellen* und geh
 
 .Schritte
 . Überprüfen Sie Ihre Auswahl auf der Überprüfungsseite.
-. Optional kann das Kontrollkästchen aktiviert werden, um die Snapshot-Richtlinienbezeichnungen automatisch mit den Replikations- und Sicherungsrichtlinienbezeichnungen zu synchronisieren. Dadurch werden Snapshots mit einer Bezeichnung erstellt, die den Bezeichnungen in den Replikations- und Sicherungsrichtlinien entspricht.
+. Optional kann das Kontrollkästchen *Snapshot-Richtlinienbezeichnungen automatisch mit den Replikations- und Sicherungsrichtlinienbezeichnungen synchronisieren* aktiviert werden. Dadurch werden Snapshots mit einer Bezeichnung erstellt, die den Bezeichnungen in den Replikations- und Sicherungsrichtlinien entspricht.
 . Wählen Sie *Backup aktivieren*.
 
 

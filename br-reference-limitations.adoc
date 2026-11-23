@@ -14,7 +14,7 @@ summary: Bekannte Einschränkungen für NetApp Backup und Recovery mit ONTAP Vol
 
 
 [role="lead"]
-Diese Einschränkungen sind vor der Verwendung von NetApp Backup and Recovery für ONTAP Volumes zu berücksichtigen.
+Bevor Sie NetApp Backup and Recovery für ONTAP Volumes verwenden, sollten Sie die bekannten Einschränkungen prüfen, die Backup-, Replikations- und Wiederherstellungsvorgänge betreffen.
 
 * NetApp Backup and Recovery kann Cloud Volumes ONTAP in einem Objektspeicher in den AWS-Regionen China (einschließlich Peking und Ningxia) sichern. Möglicherweise müssen Sie jedoch zunächst die Identitäts- und Zugriffsrichtlinien manuell ändern.
 +
@@ -23,7 +23,7 @@ Weitere Informationen zum Erstellen eines Konsolenagenten in AWS finden Sie unte
 +
 Weitere Einzelheiten finden Sie im Blogbeitrag https://community.netapp.com/t5/Tech-ONTAP-Blogs/BlueXP-Backup-and-Recovery-Feature-Blog-May-23-Updates/ba-p/444052["NetApp Backup and Recovery Feature-Blog Mai 2023"^] .
 
-* NetApp Backup and Recovery unterstützt keine Microsoft Azure China-Regionen.
+* NetApp Backup and Recovery kann Cloud Volumes ONTAP und ONTAP-Systeme in lokalen Umgebungen nur dann in Azure Blob Storage in Microsoft Azure China (21Vianet) Regionen sichern, wenn der Console Agent in einer Azure China Region eingesetzt ist. Ein Console Agent in einer kommerziellen Azure Region, in Azure Government oder in Ihren lokalen Umgebungen kann nicht nach Azure China sichern. Der Console Agent muss außerdem im Standardmodus und nicht im eingeschränkten Modus ausgeführt werden.
 +
 Weitere Informationen zum Erstellen eines Konsolen-Agenten in Azure finden Sie unter https://docs.netapp.com/us-en/console-setup-admin/task-install-connector-azure-bluexp.html["Installieren eines Konsolen-Agenten in Azure"^] .
 
@@ -41,7 +41,7 @@ FlexVol Volumes haben diese Einschränkung nicht: Es können alle FlexVol Volume
 
 * Die folgenden Funktionen werden unterstützt in https://docs.netapp.com/us-en/data-services-replication/index.html["NetApp Replication"] , jedoch nicht bei Verwendung der Replikationsfunktion von NetApp Backup and Recovery:
 +
-** Eine Kaskadenkonfiguration, bei der die Replikation von Volume A zu Volume B und von Volume B zu Volume C erfolgt, wird nicht unterstützt. Die Replikation von Volume A zu Volume B wird unterstützt.
+** Kaskadenkonfigurationen, bei denen die Replikation von Volume A zu Volume B und von Volume B zu Volume C erfolgt, werden nicht unterstützt. Die Replikation von Volume A zu Volume B wird unterstützt.
 ** Es gibt keine Unterstützung für die Replikation von Daten zu und von FSx für ONTAP -Systeme.
 ** Das Erstellen einer einmaligen Replikation eines Volumes wird nicht unterstützt.
 
@@ -56,7 +56,7 @@ FlexVol Volumes haben diese Einschränkung nicht: Es können alle FlexVol Volume
 == Einschränkungen bei der Sicherung auf Objekte für ONTAP -Volumes
 
 * In der Backup and Recovery-Vorabversion für die lokale Bereitstellung der NetApp Console werden Backups in Objektspeicher nur für ONTAP S3 und StorageGRID Ziele unterstützt. Backup-Archivierung ist in dieser Vorabversion nicht unterstützt.
-* Beim Sichern von Daten behält NetApp Backup and Recovery die NetApp Volume Encryption (NVE) nicht bei.  Dies bedeutet, dass verschlüsselte Daten auf dem NVE-Volume während der Datenübertragung zum Ziel entschlüsselt werden und die Verschlüsselung nicht aufrechterhalten wird.
+* Beim Sichern von Daten wird die NetApp Volume Encryption (NVE) von NetApp Backup and Recovery nicht beibehalten. Verschlüsselte Daten auf dem NVE-Volume werden während der Übertragung zum Ziel entschlüsselt, und die Verschlüsselung bleibt nicht erhalten.
 +
 Eine Erklärung zu diesen Verschlüsselungsarten finden Sie unterhttps://docs.netapp.com/us-en/ontap/encryption-at-rest/configure-netapp-volume-encryption-concept.html["Übersicht über die Konfiguration der NetApp Volume-Verschlüsselung"^] .
 

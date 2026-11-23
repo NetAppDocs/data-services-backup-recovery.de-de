@@ -151,9 +151,9 @@ Um ein Volume wiederherzustellen, benötigen Sie den Namen des Quellsystems, die
 . Wählen Sie im Konsolenmenü *Schutz > Sicherung und Wiederherstellung*.
 . Die Registerkarte *Wiederherstellen* zeigt das Wiederherstellungs-Dashboard an.
 . Wählen Sie im Abschnitt „Durchsuchen und Wiederherstellen“ die Option „Volume wiederherstellen“ aus.
-. Navigieren Sie auf der Seite „Quelle auswählen“ zur Sicherungsdatei für das Volume, das Sie wiederherstellen möchten.  Wählen Sie das *System*, das *Volume* und die *Sicherungsdatei* mit dem Datums-/Zeitstempel aus, von dem Sie wiederherstellen möchten.
+. Auf der Seite _Select Source_ erfolgt die Navigation zur Sicherungsdatei des Volumes, das wiederhergestellt werden soll. Auszuwählen sind das *System*, das *Volume* und der *Snapshot* mit dem Datums-/Zeitstempel, von dem die Wiederherstellung erfolgen soll. Nach der Auswahl erfolgt automatisch der Wechsel zum nächsten Unterschritt im Assistenten.
 +
-Die Spalte *Speicherort* zeigt an, ob die Sicherungsdatei (Snapshot) *lokal* (ein Snapshot auf dem Quellsystem), *sekundär* (ein repliziertes Volume auf einem sekundären ONTAP System) oder *Objektspeicher* (eine Sicherungsdatei im Objektspeicher) ist. Die gewünschte Datei zur Wiederherstellung kann ausgewählt werden.
+Die Spalte *Speicherort* zeigt an, ob es sich um *Lokal* (einen Snapshot auf dem Quellsystem), *Sekundär* (ein repliziertes Volume auf einem sekundären ONTAP System) oder *Object Storage* (eine Sicherungsdatei im Objektspeicher) handelt. Die Datei, die Sie wiederherstellen möchten, wird ausgewählt.
 
 . Wählen Sie *Weiter*.
 +
@@ -241,8 +241,8 @@ image:diagram_browse_restore_file.png["Ein Diagramm, das den Ablauf zum Ausführ
 . Wählen Sie im Konsolenmenü *Schutz > Sicherung und Wiederherstellung*.
 . Die Registerkarte *Wiederherstellen* zeigt das Wiederherstellungs-Dashboard an.
 . Wählen Sie im Abschnitt „Durchsuchen und Wiederherstellen“ die Option „Dateien oder Ordner wiederherstellen“ aus.
-. Navigieren Sie auf der Seite „Quelle auswählen“ zur Sicherungsdatei für das Volume, das den Ordner oder die Dateien enthält, die Sie wiederherstellen möchten.  Wählen Sie das *System*, das *Volume* und das *Backup* mit dem Datums-/Zeitstempel aus, aus dem Sie Dateien wiederherstellen möchten.
-. Wählen Sie *Weiter* und die Liste der Ordner und Dateien aus der Volume-Sicherung wird angezeigt.
+. Auf der Seite _Quelle auswählen_ wechseln Sie zur Sicherungsdatei des Volumes, das den Ordner oder die Dateien enthält, die Sie wiederherstellen möchten. Sie wählen das *System*, das *Volume* und den *Snapshot* mit dem Datums-/Zeitstempel aus, von dem Sie die Dateien wiederherstellen möchten. Wenn Sie eine Auswahl treffen, gelangen Sie automatisch zum nächsten Unterschritt im Assistenten.
+. Nachdem Sie einen Snapshot ausgewählt haben, wird nach Auswahl von *Weiter* die Liste der Ordner und Dateien aus dem Volume-Backup angezeigt.
 +
 Wenn Sie Ordner oder Dateien aus einer Sicherungsdatei wiederherstellen, die sich in einer Archivspeicherebene befindet, können Sie die Wiederherstellungspriorität auswählen.
 
