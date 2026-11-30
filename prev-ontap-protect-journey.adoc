@@ -281,7 +281,7 @@ Eine Liste der gültigen Konsolenagent-Speicherorte finden Sie in einem der folg
 * link:prev-ontap-backup-onprem-ontaps3.html["Sichern Sie lokales ONTAP auf ONTAP S3"]
 
 
-Für Backups in Azure Blob storage in Azure China (21Vianet) ist der Einsatz des Console Agenten im Standardmodus in einer Azure China Region erforderlich. Einzelheiten sind in den oben aufgeführten Azure-Sicherungsverfahren beschrieben.
+Für die Sicherung in Azure Blob storage in Azure China (21Vianet) ist der Einsatz des Console agent in der Region China North 3 im Standardmodus erforderlich. Einzelheiten enthalten die oben aufgeführten Azure-Sicherungsverfahren.
 
 
 

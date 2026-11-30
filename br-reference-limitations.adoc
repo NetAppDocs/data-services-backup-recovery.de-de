@@ -23,7 +23,7 @@ Weitere Informationen zum Erstellen eines Konsolenagenten in AWS finden Sie unte
 +
 Weitere Einzelheiten finden Sie im Blogbeitrag https://community.netapp.com/t5/Tech-ONTAP-Blogs/BlueXP-Backup-and-Recovery-Feature-Blog-May-23-Updates/ba-p/444052["NetApp Backup and Recovery Feature-Blog Mai 2023"^] .
 
-* NetApp Backup and Recovery kann Cloud Volumes ONTAP und ONTAP-Systeme in lokalen Umgebungen nur dann in Azure Blob Storage in Microsoft Azure China (21Vianet) Regionen sichern, wenn der Console Agent in einer Azure China Region eingesetzt ist. Ein Console Agent in einer kommerziellen Azure Region, in Azure Government oder in Ihren lokalen Umgebungen kann nicht nach Azure China sichern. Der Console Agent muss außerdem im Standardmodus und nicht im eingeschränkten Modus ausgeführt werden.
+* NetApp Backup and Recovery kann Cloud Volumes ONTAP und lokale ONTAP-Systeme nur dann in Azure Blob Storage in der Region Microsoft Azure China (21Vianet) North 3 sichern, wenn der Console agent in der Region China North 3 eingesetzt wird. Andere Azure China Regionen werden nicht unterstützt. Ein Console agent in einer kommerziellen Azure Region, in Azure Government oder in Ihrer lokalen Umgebung kann keine Sicherungen in Azure China durchführen. Der Console agent muss außerdem im Standardmodus und nicht im eingeschränkten Modus ausgeführt werden.
 +
 Weitere Informationen zum Erstellen eines Konsolen-Agenten in Azure finden Sie unter https://docs.netapp.com/us-en/console-setup-admin/task-install-connector-azure-bluexp.html["Installieren eines Konsolen-Agenten in Azure"^] .
 
