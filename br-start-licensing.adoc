@@ -141,12 +141,25 @@ Weitere Informationen zu dieser Lizenzierungsoption finden sich in der https://d
 [[exceeding-license-capacity]]
 == Überschreitung der Lizenzkapazität
 
-Das Überschreiten Ihrer lizenzierten Kapazität für den Schutz auf Objekt-Storage löst PAYGO-Tarife aus. Ohne PAYGO-Abonnement können keine neuen Backups auf Objekt-Storage erstellt werden, bestehende Backups lassen sich jedoch weiterhin ohne Servicegarantie wiederherstellen. Lokale Snapshots und die Replikation auf ONTAP Sekundär-Storage sind davon nicht betroffen. Die Lizenz sollte vor ihrem Ablauf erneuert werden, da eine abgelaufene Lizenz neue Backups auf Objekt-Storage verhindert und den Service beeinträchtigt.
+Wenn Ihre lizenzierte Kapazität für den Schutz in Object Storage überschritten wird, fallen PAYGO-Gebühren an. Was danach geschieht, hängt von Ihrem Lizenztyp ab:
+
+* *BYOL mit PAYGO Abonnement*: Backup- und Wiederherstellungsvorgänge werden ohne Unterbrechung fortgesetzt. Kapazität über Ihre BYOL Lizenz hinaus wird über Ihr PAYGO Abonnement abgerechnet. Wenn Sie beispielsweise eine 10 TiB BYOL Lizenz haben, wird die gesamte Kapazität über 10 TiB hinaus zu PAYGO Tarifen abgerechnet.
+* *BYOL ohne PAYGO-Abonnement*: Sie können keine neuen Backups in Objekt-Storage erstellen, bestehende Backups jedoch weiterhin ohne Servicegarantie wiederherstellen.
+* *PAYGO-Abonnement*: Es gibt keine lizenzierte Kapazität, die überschritten werden könnte. Die Abrechnung erfolgt stündlich für die Daten, die Sie in Object Storage sichern.
+
+
+Lokale Snapshots und die Replikation auf ONTAP Sekundär-Storage sind davon nicht betroffen. Die Lizenz sollte vor ihrem Ablauf erneuert werden, da eine abgelaufene Lizenz neue Backups auf Objekt-Storage verhindert und den Service beeinträchtigt.
 
 
 
 [[what-happens-when-your-license-expires]]
 == Was passiert, wenn Ihre Lizenz abläuft
+
+Was nach Ablauf Ihrer BYOL-Lizenz geschieht, hängt davon ab, ob Sie auch ein PAYGO-Abonnement haben:
+
+* *Mit einem PAYGO-Abonnement*: Der Schutz in Objekt-Storage wird ohne Unterbrechung des Dienstes fortgesetzt, und die von Ihnen geschützte Kapazität wird zu PAYGO Tarifen abgerechnet.
+* *Ohne ein PAYGO-Abonnement*: Der Service ist unterbrochen. Die folgende Liste zeigt, was weiterhin funktioniert und was nicht mehr funktioniert.
+
 
 Wenn Ihre Backup and Recovery Lizenz abläuft:
 
