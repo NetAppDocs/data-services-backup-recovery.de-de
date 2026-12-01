@@ -95,7 +95,7 @@ Unter „on-premises ONTAP Systemen“ sind FAS, AFF und ONTAP Select Systeme zu
 [[search-restore-prerequisites]]
 == Voraussetzungen suchen und wiederherstellen
 
-Stellen Sie sicher, dass Ihre Umgebung diese Anforderungen erfüllt, bevor Sie die Such- und Wiederherstellungsfunktion aktivieren:
+Stellen Sie vor dem Aktivieren von Search & Restore sicher, dass Ihre Umgebung diese Anforderungen erfüllt:
 
 * Clusteranforderungen:
 +
@@ -105,6 +105,7 @@ Stellen Sie sicher, dass Ihre Umgebung diese Anforderungen erfüllt, bevor Sie d
 
 
 * NetApp empfiehlt, ein separates Volume auf dem Console-Agenten einzubinden, um die Ausfallsicherheit von Search & Restore zu erhöhen.  Anweisungen finden Sie unter<<mount-volume-steps,Das Volume muss eingebunden werden, um den Katalog neu zu indizieren.>> Die
+* In einem lokalen NetApp Console Deployment müssen Sie ein ONTAP NFS Volume zum Speichern des indizierten Katalogs bereitstellen. Anforderungen und Schritte sind unter <<enable-the-indexed-catalog-in-netapp-console-local-deployment,Aktivierung des indizierten Katalogs im lokalen Deployment von NetApp Console>> beschrieben.
 
 
 
@@ -144,7 +145,7 @@ Wenn Sie NetApp Backup and Recovery bereits mit einem zuvor konfigurierten Konso
 
 * StorageGRID und ONTAP S3-Anforderungen:
 +
-Abhängig von Ihrer Konfiguration gibt es zwei Möglichkeiten, Search & Restore zu implementieren:
+Je nach Konfiguration gibt es zwei Möglichkeiten, wie Search & Restore implementiert wird:
 
 +
 ** Wenn in Ihrem Konto keine Anmeldeinformationen des Cloud-Anbieters vorhanden sind, werden die Informationen des indizierten Katalogs auf dem Konsolenagenten gespeichert.
@@ -201,15 +202,18 @@ NetApp Backup and Recovery stellt keinen separaten Bucket bereit, wenn Sie den I
 
 Der Indexkatalog unterstützt Folgendes:
 
-* Globale Sucheffizienz in weniger als 3 Minuten
+* Effizienz der globalen Suche in weniger als drei Minuten
 * Bis zu 5 Milliarden Dateien
 * Bis zu 5000 Volumes pro Cluster
 * Bis zu 100.000 Snapshots pro Volume
-* Die maximale Zeit für die Basisindexierung beträgt weniger als 7 Tage.  Die tatsächliche Zeit hängt von Ihrer Umgebung ab.
+* Die maximale Dauer für die Basislinien-Indizierung beträgt weniger als sieben Tage. Die tatsächliche Dauer kann je nach Umgebung variieren.
 
 
 .Schritte zum Aktivieren der Indizierung für ein System:
 Wenn die Indizierung für Ihr System bereits aktiviert wurde, fahren Sie mit dem nächsten Abschnitt fort, um Ihre Daten wiederherzustellen.
+
+
+NOTE: Diese Schritte gelten für NetApp Console mit einem Console Agenten. Im lokalen Deployment von NetApp Console finden Sie weitere Informationen unter <<enable-the-indexed-catalog-in-netapp-console-local-deployment,Aktivierung des indizierten Katalogs im lokalen Deployment der NetApp Console>>.
 
 Zuerst ein separates Volume einbinden, um die Katalogdateien zu speichern. Dies hilft, Datenverlust zu verhindern, falls die Snapshot-Katalogdateien zu groß werden. Dies ist nicht auf jedem Cluster erforderlich; es kann ein beliebiges Volume von einem beliebigen Cluster in Ihrer Umgebung eingebunden werden. Wenn dies nicht erfolgt, funktioniert die Indizierung möglicherweise nicht korrekt.
 
@@ -258,7 +262,105 @@ mount 10.192.24.17:/CATALOG_SCALE_234 /opt/application/netapp/cbs
 .Ergebnis
 Nachdem alle Dienste bereitgestellt und der indizierte Katalog aktiviert wurde, wird das System als „Aktiv“ angezeigt.
 
-Abhängig von der Größe der Volumes im System und der Anzahl der Sicherungsdateien an allen drei Sicherungsorten kann der anfängliche Indizierungsprozess bis zu einer Stunde dauern.  Danach wird es stündlich transparent mit inkrementellen Änderungen aktualisiert, um auf dem neuesten Stand zu bleiben.
+Abhängig von der Größe der Volumes im System und der Anzahl der Sicherungsdateien an allen drei Backup-Speicherorten kann der anfängliche Indizierungsprozess bis zu einer Stunde dauern. Danach erfolgt stündlich eine transparente Aktualisierung mit inkrementellen Änderungen, damit der Index aktuell bleibt.
+
+
+
+[[enable-the-indexed-catalog-in-netapp-console-local-deployment]]
+== Aktivierung des indizierten Katalogs im lokalen Deployment der NetApp Console
+
+Beim lokalen NetApp Console Deployment wird der indizierte Katalog auf einem von Ihnen bereitgestellten ONTAP NFS Volume gespeichert. Der Katalog kann nicht auf der lokalen Festplatte des lokalen NetApp Console Deployment Clusters gespeichert werden. Die Bereitstellung des Volumes ist eine einmalige Aufgabe und für die Indizierung erforderlich.
+
+Wenn Sie für das erste System die Indizierung aktivieren, fordert Backup and Recovery Sie auf, einen ONTAP Cluster, eine Storage VM, ein Volume und eine NFS-Daten-LIF auszuwählen. NetApp Console lokales Deployment bindet dieses Volume über NFS ein und speichert den Katalog darauf. Alle Systeme, für die die Indizierung aktiviert ist, verwenden dasselbe Volume.
+
+.Volumenanforderungen
+* Es ist ein neues, leeres Volume auszuwählen und ausschließlich für den indizierten Katalog zu verwenden. Es ist kein Volume auszuwählen, das bereits andere Dateien enthält. Das Einbinden oder Aushängen eines solchen Volumes schlägt nach etwa 30 Minuten fehl. Falls dies fehlschlägt, sollte ein weiterer Versuch erfolgen.
+* Das Volume muss online und lesen/schreiben sein, einen Verbindungspfad haben und mindestens 20 GB nutzbaren Speicherplatz aufweisen. Die Snapshot-Reserve wird nicht auf die 20 GB angerechnet. Das Volume darf nicht das Root-Volume der Storage VM sein.
+* Die Storage VM muss über eine NFS-Daten-LIF verfügen, die aktiv und vom lokalen Deployment-Cluster der NetApp Console aus erreichbar ist.
+* Das Volume muss NFS-Zugriff vom lokalen Deployment-Cluster der NetApp Console zulassen. Die NFS-Versionen 4.0, 4.1 und 4.2 werden unterstützt.
+* Schätzungsweise bieten 100 GB Platz für etwa 1 Milliarde indizierte Dateien. Die Indizierungseinstellungen warnen Sie, sobald das Volume zu 80 % belegt ist. Für zusätzlichen Speicherplatz ist eine Vergrößerung des Volumes in ONTAP erforderlich.
+
+
+.Empfohlene Volumeneinstellungen in ONTAP
+Erstellung des Volume im ONTAP System Manager (*Storage > Volumes > Add*) mit den folgenden Einstellungen:
+
+[cols="30,70"]
+|===
+| Einstellung | Wert 
+
+
+| Größe | Mindestens 25 GB, sodass nach der Snapshot-Reserve noch 20 GB nutzbar sind. Alternativ lässt sich die Snapshot-Reserve auf 0 setzen. 
+
+
+| Typ | Lesen/Schreiben 
+
+
+| Platzgarantie | Keine (thin provisioned) 
+
+
+| Sprache | `c.utf_8` 
+
+
+| Verbindungspfad | Zum Beispiel, `/<volume_name>` 
+
+
+| Sicherheitsstil | UNIX 
+
+
+| UNIX-Berechtigungen | 755 
+
+
+| UNIX-Benutzer und -Gruppe | 10001 
+
+
+| Exportrichtlinie | Eine Regel für die IP-Adressen des lokalen Deployment-Knotens von NetApp Console oder für dessen Subnetz, mit dem Protokoll NFS und `sys` für schreibgeschützten Zugriff, lesen/schreiben und Superuser-Zugriff. Anschließend wird die Richtlinie dem Volume zugeordnet. 
+
+
+| Exportrichtlinie für das Root-Volume | Die Exportrichtlinie des Root-Volumes der Storage VM muss denselben Clients Lesezugriff erlauben. 
+|===
+
+TIP: Die IP-Adressen der Knoten lassen sich mit  `kubectl get nodes -o wide` ermitteln; dabei wird die  `INTERNAL-IP`Spalte verwendet.
+
+.Schritte
+. Führen Sie einen der folgenden Schritte aus:
++
+** Wenn keine Systeme indiziert wurden, wählen Sie im Wiederherstellungs-Dashboard unter _Suchen und Wiederherstellen_ die Option *Indizierung für Systeme aktivieren*.
+** Falls bereits mindestens ein System indiziert wurde, erfolgt die Auswahl von *Indexing settings* im Restore Dashboard unter _Search & Restore_.
+
+
+. Bei der entsprechenden Aufforderung sind der ONTAP Cluster, die Storage VM, das Volume und die NFS-Daten-LIF für den indizierten Katalog auszuwählen.
+. Für das System erfolgt die Auswahl der Option *Indizierung aktivieren*.
+
+
+.Ergebnis
+NetApp Console lokales Deployment bindet das Volume ein, was etwa sieben bis neun Minuten dauert. Nach der Aktivierung des Indexed Catalog wird das System als "Active" angezeigt.
+
+.Wissenswertes
+* Das Einbinden eines Volumes kopiert oder migriert keine Dateien. Vorhandene Katalogdaten werden weder auf das Volume verschoben noch von einem Volume auf ein anderes. Wenn ein bestehender Katalog beibehalten werden soll, müssen die Dateien auf das Volume kopiert werden, bevor die Indizierung aktiviert wird. Die kopierten Dateien müssen dem Benutzer mit der ID 10001 gehören, dem nicht-Root-Benutzer, unter dem der Katalog läuft.
+* Wenn Sie das Volume in ONTAP vergrößern, zeigt Backup and Recovery die neue Größe erst an, nachdem Sie das Volume ausgehängt und wieder eingehängt haben. Das persistente Volume wächst nicht automatisch mit, wenn das ONTAP Volume vergrößert wird.
+* Sie können das Volume später aushängen. Durch das Aushängen wird die Indizierung für alle Systeme deaktiviert. Das ONTAP Volume und seine Daten werden nicht gelöscht.
+
+
+
+CAUTION: Die Indizierung sollte nicht deaktiviert werden. Eine Deaktivierung der Indizierung könnte die Katalogdateien beschädigen.
+
+
+
+[[unmount-the-catalog-volume]]
+=== Katalog-Volume aushängen
+
+Wenn Sie das Katalogvolume nicht mehr verwenden möchten, können Sie es aushängen.
+
+.Schritte
+. Auf dem Wiederherstellungs-Dashboard erfolgt die Auswahl von *Indizierungseinstellungen* unter _Suchen & Wiederherstellen_.
+. Unter *Indexkatalog Storage* steht die Option *Katalog-Volume aushängen* zur Auswahl.
+. Tippen `YES` zur Bestätigung.
+
+
+.Ergebnis
+Das Aushängen dauert etwa drei bis fünf Minuten. Die Indizierung ist für alle Systeme deaktiviert, und der Katalog verwendet das Volume nicht mehr. Es werden keine Daten aus dem Volume zurückkopiert, und das ONTAP Volume sowie seine Daten werden nicht gelöscht. Für die erneute Nutzung der Indizierung erfolgt die Auswahl von *Enable indexing* und eines Volume.
+
+Das Aushängen des Volumes ist nicht möglich, solange ein Volume eingehängt wird, die Indizierung aktiviert wird oder eine Neuindizierung ausgeführt wird.
 
 
 

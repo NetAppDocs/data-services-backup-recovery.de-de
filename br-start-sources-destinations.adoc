@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-start-sources-destinations.html 
 keywords: supported systems, supported regions, backup destinations, restore destinations, backup sources, secondary system, object storage, Amazon S3, Azure Blob, Google Cloud Storage, StorageGRID, ONTAP S3, Amazon FSx for NetApp ONTAP, Google Cloud NetApp Volumes Flex 
-summary: NetApp Backup and Recovery unterstützt das Sichern und Wiederherstellen von Daten für verschiedene Quellsysteme, Sekundärsysteme und Objektspeicher-Ziele. 
+summary: Unterstützte Quellsysteme, Sekundärsysteme, Objektspeicherziele und Wiederherstellungsziele für Sicherungs- und Wiederherstellungsvorgänge in NetApp Backup and Recovery. 
 ---
 = Unterstützte Sicherungs- und Wiederherstellungsziele in NetApp Backup and Recovery
 :hardbreaks:
@@ -96,6 +96,16 @@ NOTE: Wasabi ist derzeit der einzige qualifizierte S3-kompatible Objektspeichera
 
 NOTE: Verweise auf „On-Premises ONTAP System“ umfassen FAS, AFF und ONTAP Select Systeme.
 
+[NOTE]
+====
+Hinweise zu unterstütztem Quell-, Sekundär- und Zielobjektspeicher im lokalen NetApp Console Deployment:
+
+* NetApp Console lokale Deployment unterstützt ausschließlich On-Premises-ONTAP-Systeme als Quell- und Sekundärsysteme. Cloud Volumes ONTAP, Amazon FSx for NetApp ONTAP und Google Cloud NetApp Volumes werden nicht unterstützt.
+* Google Cloud Storage wird nicht als Backup-Ziel unterstützt. Amazon S3, Azure Blob, StorageGRID, ONTAP S3 und S3-kompatibler Storage werden unterstützt.
+* S3-kompatibler Storage wird nur für ONTAP Volume und Kubernetes-Workloads unterstützt.
+
+
+====
 
 
 [[supported-restore-destinations]]
@@ -162,7 +172,7 @@ NOTE: Wasabi ist derzeit der einzige qualifizierte S3-kompatible Objektspeichera
 | On-Premises- ONTAP -System 
 
 
-| S3-kompatibler Objektspeicher (nur ONTAP Volumes) | On-Premises- ONTAP -System | On-Premises- ONTAP -System 
+| S3-kompatibler Objektspeicher (nur ONTAP Volumes und Kubernetes-Workloads) | On-Premises- ONTAP -System | On-Premises- ONTAP -System 
 |===
 Diese Einschränkungen gelten für Wiederherstellungen:
 
@@ -174,3 +184,6 @@ Diese Einschränkungen gelten für Wiederherstellungen:
 
 
 NOTE: Verweise auf „On-Premises ONTAP System“ umfassen FAS, AFF und ONTAP Select Systeme.
+
+
+NOTE: Bei lokalem Deployment von NetApp Console können Sie Daten nur auf On-Premises-ONTAP-Systemen wiederherstellen. Cloud Volumes ONTAP, Amazon FSx for NetApp ONTAP und Google Cloud NetApp Volumes werden nicht unterstützt, und eine Wiederherstellung aus Google Cloud Storage ist nicht möglich.

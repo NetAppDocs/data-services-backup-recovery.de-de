@@ -31,7 +31,7 @@ Unterstützte ONTAP-Versionen:: Eine Mindestversion von ONTAP 9.17.1 ist erforde
 [[supported-actions]]
 === Unterstützte Aktionen
 
-Folgende Aktionen werden beim Sichern auf S3-kompatiblem Speicher unterstützt:
+Die Datensicherung auf S3-kompatiblem Storage unterstützt folgende Aktionen:
 
 * Sicherung von absturzkonsistenten und anwendungskonsistenten Snapshots von lokalem ONTAP in S3-kompatible Objektspeicher von Drittanbietern
 * Kernprozesse für den Datenschutz: Backup, Wiederherstellung und Backup-Löschung
@@ -44,7 +44,7 @@ Folgende Aktionen werden beim Sichern auf S3-kompatiblem Speicher unterstützt:
 [[unsupported-features-and-configurations]]
 === Nicht unterstützte Funktionen und Konfigurationen
 
-Die folgenden Funktionen und Konfigurationen werden bei der Datensicherung auf S3-kompatiblem Speicher nicht unterstützt:
+Die Datensicherung auf S3-kompatiblem Storage unterstützt diese Funktionen und Konfigurationen nicht:
 
 * Bring Your Own Bucket (BYOB) wird nicht unterstützt
 * DataLock-Aktivierung in Sicherungsrichtlinien wird nicht unterstützt
@@ -59,11 +59,26 @@ Die folgenden Funktionen und Konfigurationen werden bei der Datensicherung auf S
 [[caveats]]
 === Vorbehalte
 
-Beachten Sie beim Sichern auf S3-kompatiblem Speicher die folgenden Punkte:
+Beim Sichern auf S3-kompatiblem Storage sind folgende Punkte zu beachten:
 
 * *Die Leistung kann nicht garantiert werden*: NetApp-Produkte reagieren empfindlich auf die Latenz und IOPS der S3-API. Drittanbieter-Objektspeicher müssen eine mit AWS S3 vergleichbare Latenz und IOPS bieten, um eine vergleichbare Leistung zu erzielen. NetApp führt keine Fehlerbehebung bei der Objektspeicher-Performance durch.
 * *Keine Haftung für Datenbeschädigung oder -verlust*: NetApp ist nicht verantwortlich für Datenverlust oder Serviceausfälle, die durch Probleme mit S3-Objektspeichern von Drittanbietern verursacht werden.
 * *Eingeschränkte Funktionsunterstützung*: Der unterstützte Funktionsumfang für S3-kompatible Drittanbieterziele ist eine Teilmenge dessen, was für native Ziele (AWS S3, Azure Blob, GCP, ONTAP S3, StorageGRID) verfügbar ist.
+
+
+
+
+[[requirements-for-netapp-console-local-deployment]]
+== Anforderungen für das lokale Deployment von NetApp Console
+
+Im lokalen Deployment von NetApp Console wird kein Console Agent verwendet. Wenn Backup and Recovery im lokalen Deployment von NetApp Console verwendet wird, gelten anstelle der Abschnitte zum Console Agent auf dieser Seite die folgenden Anforderungen.
+
+* *Verbindungsdetails*: Sie benötigen den Endpunkt des Objektspeichers (Hostname oder IP-Adresse und Port) sowie einen Zugriffsschlüssel und einen geheimen Schlüssel dafür. Eine Cloud-Region ist nicht erforderlich.
+* *Bucket*: Backup and Recovery erstellt den Bucket im Objektspeicher. Sie können keinen bereits vorhandenen Bucket verwenden.
+* *Netzwerk und DNS*: Sowohl der lokale Deployment-Cluster der NetApp Console als auch die ONTAP Intercluster-LIFs benötigen HTTPS-Zugriff auf den Endpunkt. Ihr DNS muss den Hostnamen des Endpunkts auflösen.
+* *Zertifikate*: Auf jedem ONTAP Cluster, der Daten im Objektspeicher sichert oder daraus wiederherstellt, sind die CA-Zertifikate zu installieren, die das Zertifikat des Endpunkts signiert haben (das Stammzertifikat und alle Zwischenzertifikate). ONTAP stellt dann über HTTPS eine Verbindung zum Endpunkt her.
+* *Proxy*: Backup and Recovery verbindet sich direkt mit S3-kompatiblem Storage. Such-, Datei- und Ordnerwiederherstellungs- sowie Ransomware-Scan-Vorgänge leiten ihren Datenverkehr jedoch über den Proxy weiter, der im lokalen Deployment der NetApp Console konfiguriert ist. Stellen Sie sicher, dass der Proxy den Objektspeicher erreichen kann.
+* *Performance*: Die Geschwindigkeit von Datensicherung und -wiederherstellung hängt vom Objektspeicher ab. Für eine mit Amazon S3 vergleichbare Performance muss der Objektspeicher eine gleichwertige Latenz und IOPS bereitstellen.
 
 
 
@@ -112,7 +127,7 @@ Wenn NetApp Backup und Recovery in einer Standard-SaaS-Umgebung verwendet wird, 
 [[verify-license-requirements]]
 == Überprüfen der Lizenzanforderungen
 
-Bevor Sie NetApp Backup and Recovery für Ihren Cluster aktivieren können, müssen Sie eine NetApp Backup and Recovery BYOL-Lizenz von NetApp erwerben und aktivieren. Die Lizenz gilt für die Datensicherung und -wiederherstellung im Objektspeicher – für die Erstellung von Snapshots oder replizierten Volumes ist keine Lizenz erforderlich. Diese Lizenz gilt für das Konto und kann systemübergreifend verwendet werden.
+Bevor Sie NetApp Backup und Recovery für Ihren Cluster aktivieren können, müssen Sie eine NetApp Backup und Recovery BYOL-Lizenz von NetApp erwerben und aktivieren. Die Lizenz gilt für Backup und Restore in Objektspeicher. Für die Erstellung von Snapshots oder replizierten Volumes ist keine Lizenz erforderlich. Diese Lizenz gilt für das Konto und kann über mehrere Systeme hinweg verwendet werden.
 
 Sie benötigen die Seriennummer von NetApp , die Ihnen die Nutzung des Dienstes für die Dauer und Kapazität der Lizenz ermöglicht. link:br-start-licensing.html["Erfahren Sie, wie Sie Ihre BYOL-Lizenzen verwalten"].
 
@@ -182,20 +197,20 @@ link:prev-ontap-protect-journey.html["Erfahren Sie mehr über die Arten der Back
 
 
 ====
-Die folgenden ONTAP Cluster-Netzwerkanforderungen sind erforderlich:
+Der ONTAP Cluster muss diese Netzwerkanforderungen erfüllen:
 
 * Der ONTAP Cluster initiiert eine HTTPS-Verbindung über einen vom Benutzer festgelegten Port vom Intercluster-LIF zum S3-kompatiblen Server für Backup und Recovery. Der Port ist während der Backup-Einrichtung konfigurierbar.
 +
-ONTAP liest und schreibt Daten in den und aus dem Objektspeicher. Der Objektspeicher wird nie initiiert, er reagiert nur.
+ONTAP liest und schreibt Daten in den und aus dem Objektspeicher. Der Objektspeicher initiiert niemals eine Verbindung, sondern antwortet lediglich.
 
 * ONTAP erfordert eine eingehende Verbindung vom Konsolenagenten zum Cluster-Management-LIF.
 * Auf jedem ONTAP Knoten, der die zu sichernden Volumes hostet, ist ein Intercluster-LIF erforderlich.  Das LIF muss mit dem _IPspace_ verknüpft sein, den ONTAP für die Verbindung mit dem Objektspeicher verwenden soll. https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html["Erfahren Sie mehr über IPspaces"^] .
 +
-Wenn Sie NetApp Backup and Recovery einrichten, werden Sie nach dem zu verwendenden IPspace gefragt. Sie sollten den IPspace auswählen, mit dem jedes LIF verknüpft ist. Dies kann der „Standard“-IP-Bereich oder ein benutzerdefinierter IP-Bereich sein, den Sie erstellt haben.
+Beim Einrichten von NetApp Backup and Recovery wird die zu verwendende IPspace abgefragt. Es ist die IPspace auszuwählen, der jede LIF zugeordnet ist. Dabei kann es sich um die IPspace „Default“ oder um eine benutzerdefinierte IPspace handeln, die Sie erstellt haben.
 
-* Die Intercluster-LIFs der Knoten können auf den Objektspeicher zugreifen (nicht erforderlich, wenn der Konsolenagent an einem „dunklen“ Standort installiert ist).
+* Die Intercluster-LIFs der Knoten können auf den Objektspeicher zugreifen (nicht erforderlich, wenn der Console agent an einem "dark" Standort installiert ist).
 * Für die Speicher-VM, auf der sich die Volumes befinden, wurden DNS-Server konfiguriert.  Erfahren Sie, wie Sie https://docs.netapp.com/us-en/ontap/networking/configure_dns_services_auto.html["Konfigurieren Sie DNS-Dienste für die SVM"^] .
-* Wenn Sie einen anderen IPspace als den Standard-IPspace verwenden, müssen Sie möglicherweise eine statische Route erstellen, um Zugriff auf den Objektspeicher zu erhalten.
+* Wenn Sie einen anderen IPspace als Default verwenden, müssen Sie möglicherweise eine statische Route erstellen, um auf den Objektspeicher zuzugreifen.
 * Aktualisieren Sie bei Bedarf die Firewall-Regeln, um Verbindungen des NetApp Backup and Recovery -Dienstes von ONTAP zum Objektspeicher über den von Ihnen angegebenen Port (normalerweise Port 443) und Namensauflösungsdatenverkehr von der Speicher-VM zum DNS-Server über Port 53 (TCP/UDP) zuzulassen.
 
 
@@ -243,7 +258,7 @@ Auf der Einführungsseite des Assistenten werden die Schutzoptionen angezeigt, d
 
 . Fahren Sie mit den folgenden Optionen fort:
 +
-** Wenn Sie bereits über einen Konsolenagenten verfügen, sind Sie startklar.  Wählen Sie einfach *Weiter*.
+** Wenn Sie bereits über einen Console Agent verfügen, ist *Next* die richtige Auswahl.
 ** Wenn Sie keinen Konsolenagenten haben, wird die Option *Konsolenagenten hinzufügen* angezeigt.  Siehe<<Vorbereiten Ihres Konsolenagenten>> .
 
 
@@ -271,7 +286,7 @@ Falls für die von Ihnen ausgewählten Volumes bereits Snapshot- oder Replikatio
 . Wählen Sie auf der Seite „Volumes auswählen“ das oder die Volumes aus, die Sie schützen möchten.
 +
 ** Filtern Sie die Zeilen optional, um nur Datenträger mit bestimmten Datenträgertypen, Stilen usw. anzuzeigen und so die Auswahl zu vereinfachen.
-** Nachdem Sie das erste Volume ausgewählt haben, können Sie alle FlexVol Volumes auswählen (FlexGroup Volumes können jeweils nur einzeln ausgewählt werden).  Um alle vorhandenen FlexVol Volumes zu sichern, markieren Sie zuerst ein Volume und aktivieren Sie dann das Kontrollkästchen in der Titelzeile.
+** Nachdem Sie das erste Volume ausgewählt haben, können Sie alle FlexVol Volumes auswählen (FlexGroup Volumes können jedoch nur einzeln ausgewählt werden). Alle vorhandenen FlexVol Volumes lassen sich sichern, indem zunächst ein Volume und anschließend das Kontrollkästchen in der Titelzeile markiert wird.
 ** Um einzelne Volumes zu sichern, aktivieren Sie das Kontrollkästchen für jedes Volume.
 
 

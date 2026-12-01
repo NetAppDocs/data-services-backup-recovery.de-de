@@ -14,12 +14,26 @@ summary: Vor dem Schutz virtueller Maschinen ist eine Prüfung der bekannten Ein
 
 
 [role="lead"]
-Diese Einschränkungen sollten vor der Verwendung von NetApp Backup and Recovery für VMware-Workloads geprüft werden.
+Vor dem Schutz virtueller Maschinen ist es wichtig, die Aktionen und Konfigurationen zu kennen, die NetApp Backup and Recovery für VMware Workloads nicht unterstützt.
 
-NetApp Backup and Recovery unterstützt die folgenden Aktionen für VMware-Workloads nicht:
+NetApp Backup and Recovery unterstützt die folgenden Aktionen und Konfigurationen für VMware-Workloads nicht:
 
-* In der Backup and Recovery-Vorabversion für die lokale Bereitstellung der NetApp Console werden Backups in Objektspeicher nur für ONTAP S3 und StorageGRID Ziele unterstützt. Backup-Archivierung ist in dieser Vorabversion nicht unterstützt.
 * vVol-Unterstützung
 * E-Mail-Integration
 * Unterstützung der rollenbasierten Zugriffskontrolle (RBAC)
+* S3-kompatibler Objektspeicher
+
+
+
+
+[[object-storage-limitations-in-netapp-console-local-deployment]]
+== Einschränkungen des Objektspeichers im lokalen Deployment von NetApp Console
+
+Bei einem lokalen Deployment von NetApp Console können Sie Workloads in Amazon S3, Azure Blob storage, StorageGRID, ONTAP S3 und S3-kompatiblen Objektspeicher sichern. Es gelten die folgenden Einschränkungen für Objektspeicher:
+
+* Google Cloud Storage wird nicht als Backup-Ziel unterstützt.
+* S3-kompatibler Objektspeicher wird nur für ONTAP Volumes und Kubernetes-Workloads unterstützt.
+* DataLock und Archivierung werden für Backups in S3-kompatiblen Objektspeichern nicht unterstützt.
+* Für S3-kompatiblen Objektspeicher erstellt Backup and Recovery den Bucket. Sie können keinen vorhandenen Bucket verwenden oder Verschlüsselungsoptionen auf Bucket-Ebene festlegen.
+* MetroCluster Konfigurationen werden mit S3-kompatiblem Objektspeicher nicht unterstützt.
 

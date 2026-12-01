@@ -55,8 +55,7 @@ FlexVol Volumes haben diese Einschränkung nicht: Es können alle FlexVol Volume
 [[backup-to-object-limitations-for-ontap-volumes]]
 == Einschränkungen bei der Sicherung auf Objekte für ONTAP -Volumes
 
-* In der Backup and Recovery-Vorabversion für die lokale Bereitstellung der NetApp Console werden Backups in Objektspeicher nur für ONTAP S3 und StorageGRID Ziele unterstützt. Backup-Archivierung ist in dieser Vorabversion nicht unterstützt.
-* Beim Sichern von Daten wird die NetApp Volume Encryption (NVE) von NetApp Backup and Recovery nicht beibehalten. Verschlüsselte Daten auf dem NVE-Volume werden während der Übertragung zum Ziel entschlüsselt, und die Verschlüsselung bleibt nicht erhalten.
+* Beim Sichern von Daten erhält NetApp Backup and Recovery die NetApp Volume Encryption (NVE) nicht aufrecht. Das bedeutet, dass verschlüsselte Daten auf dem NVE-Volume während der Übertragung an das Ziel entschlüsselt werden und die Verschlüsselung nicht erhalten bleibt.
 +
 Eine Erklärung zu diesen Verschlüsselungsarten finden Sie unterhttps://docs.netapp.com/us-en/ontap/encryption-at-rest/configure-netapp-volume-encryption-concept.html["Übersicht über die Konfiguration der NetApp Volume-Verschlüsselung"^] .
 
@@ -88,6 +87,20 @@ Eine Erklärung zu diesen Verschlüsselungsarten finden Sie unterhttps://docs.ne
 * SM-BC-Konfigurationen werden nicht unterstützt.
 * ONTAP unterstützt keine Verzweigung von SnapMirror-Beziehungen von einem einzelnen Volume zu mehreren Objektspeichern, daher wird diese Konfiguration von NetApp Backup and Recovery nicht unterstützt.
 * WORM-/Compliance-Modus auf einem Objektspeicher wird derzeit auf Amazon S3, Google Cloud Platform (GCP), Azure und StorageGRID unterstützt. Dies ist als DataLock-Funktion bekannt und muss über die NetApp Backup and Recovery-Einstellungen verwaltet werden, nicht über die Benutzeroberfläche des Cloud-Anbieters.
+
+
+
+
+[[object-storage-limitations-in-netapp-console-local-deployment]]
+=== Einschränkungen des Objektspeichers im lokalen Deployment von NetApp Console
+
+Bei einem lokalen Deployment von NetApp Console können Sie Workloads in Amazon S3, Azure Blob storage, StorageGRID, ONTAP S3 und S3-kompatiblen Objektspeicher sichern. Es gelten die folgenden Einschränkungen für Objektspeicher:
+
+* Google Cloud Storage wird nicht als Backup-Ziel unterstützt.
+* S3-kompatibler Objektspeicher wird nur für ONTAP Volumes und Kubernetes-Workloads unterstützt.
+* DataLock und Archivierung werden für Backups in S3-kompatiblen Objektspeichern nicht unterstützt.
+* Für S3-kompatiblen Objektspeicher erstellt Backup and Recovery den Bucket. Sie können keinen vorhandenen Bucket verwenden oder Verschlüsselungsoptionen auf Bucket-Ebene festlegen.
+* MetroCluster Konfigurationen werden mit S3-kompatiblem Objektspeicher nicht unterstützt.
 
 
 

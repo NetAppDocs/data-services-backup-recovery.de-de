@@ -14,14 +14,29 @@ summary: Überblick über bekannte Einschränkungen für NetApp Backup and Recov
 
 
 [role="lead"]
-Diese Einschränkungen sollten vor der Verwendung von NetApp Backup and Recovery für SQL Server Workloads geprüft werden.
+Prüfen Sie vor dem Sichern Ihrer Daten die Einschränkungen für Objektspeicher, Klonen und SnapCenter Migrationen von NetApp Backup and Recovery für SQL Server-Workloads.
 
 
 
-[[backup-and-recovery-preview-for-netapp-console-local-deployment-limitation]]
-== Backup und Recovery-Vorschau für NetApp Console lokale Bereitstellungsbeschränkung
+[[object-storage-limitations]]
+== Einschränkungen des Objektspeichers
 
-In der Backup and Recovery-Vorabversion für die lokale Bereitstellung der NetApp Console werden Backups in Objektspeicher nur für ONTAP S3 und StorageGRID Ziele unterstützt. Backup-Archivierung ist in dieser Vorabversion nicht unterstützt.
+* S3-kompatibler Objektspeicher wird für SQL Server Workloads nicht unterstützt.
+
+
+
+
+[[object-storage-limitations-in-netapp-console-local-deployment]]
+== Einschränkungen des Objektspeichers im lokalen Deployment von NetApp Console
+
+Bei einem lokalen Deployment von NetApp Console können Sie Workloads in Amazon S3, Azure Blob storage, StorageGRID, ONTAP S3 und S3-kompatiblen Objektspeicher sichern. Es gelten die folgenden Einschränkungen für Objektspeicher:
+
+* Google Cloud Storage wird nicht als Backup-Ziel unterstützt.
+* S3-kompatibler Objektspeicher wird nur für ONTAP Volumes und Kubernetes-Workloads unterstützt.
+* DataLock und Archivierung werden für Backups in S3-kompatiblen Objektspeichern nicht unterstützt.
+* Für S3-kompatiblen Objektspeicher erstellt Backup and Recovery den Bucket. Sie können keinen vorhandenen Bucket verwenden oder Verschlüsselungsoptionen auf Bucket-Ebene festlegen.
+* MetroCluster Konfigurationen werden mit S3-kompatiblem Objektspeicher nicht unterstützt.
+
 
 
 
@@ -33,13 +48,6 @@ In der Backup and Recovery-Vorabversion für die lokale Bereitstellung der NetAp
 * Die Auswahl von I-Gruppen wird nicht unterstützt.
 * Die Auswahl von QOS-Optionen (maximaler Durchsatz) wird nicht unterstützt.
 
-
-
-
-[[standard-deployment-mode-only]]
-== Nur Standardbereitstellungsmodus
-
-Diese NetApp Backup and Recovery Version funktioniert nur im Standardbereitstellungsmodus, nicht im eingeschränkten oder privaten Modus.
 
 
 

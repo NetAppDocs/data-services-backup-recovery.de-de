@@ -17,10 +17,10 @@ summary: Das Sichern lokaler ONTAP Volumedaten in Google Cloud Storage mit NetAp
 Mit NetApp Backup and Recovery lassen sich Volumendaten Ihrer lokalen ONTAP Storage-Systeme in Google Cloud Storage und auf ein sekundäres Storage-System sichern. Nach der Vorbereitung Ihrer Umgebung folgt die Aktivierung der Backups.
 
 
+NOTE: Das lokale Deployment von NetApp Console unterstützt Google Cloud Storage nicht als Backup-Ziel. Die Schritte auf dieser Seite gelten nur für NetApp Console.
+
+
 NOTE: Zu den „On-Premises ONTAP -Systemen“ gehören FAS, AFF und ONTAP Select Systeme.
-
-
-NOTE: Informationen zum Wechseln zwischen NetApp Backup and Recovery -Workloads finden Sie unterlink:br-start-switch-ui.html["Wechseln Sie zu anderen NetApp Backup and Recovery -Workloads"] .
 
 
 
@@ -88,7 +88,7 @@ Befolgen Sie die Google-Anweisungen zum Einrichten dieser privaten Zugriffsoptio
 [[verify-or-add-permissions-to-the-console-agent]]
 === Überprüfen oder Hinzufügen von Berechtigungen für den Konsolenagenten
 
-Um die Funktion „Suchen und Wiederherstellen“ von NetApp Backup and Recovery verwenden zu können, benötigen Sie bestimmte Berechtigungen in der Rolle für den Konsolenagenten, damit dieser auf den Google Cloud BigQuery-Dienst zugreifen kann.  Überprüfen Sie die unten aufgeführten Berechtigungen und befolgen Sie die Schritte, wenn Sie die Richtlinie ändern müssen.
+Um die Funktion „Search & Restore“ von NetApp Backup and Recovery zu verwenden, benötigen Sie in der Rolle für den Console Agent spezifische Berechtigungen, damit dieser auf den Google Cloud BigQuery Dienst zugreifen kann. Nachfolgend sind die Berechtigungen aufgeführt; falls Sie die Richtlinie ändern müssen, können Sie die Schritte befolgen.
 
 .Schritte
 . Im https://console.cloud.google.com["Google Cloud Console"^] , gehen Sie zur Seite *Rollen*.
@@ -124,7 +124,7 @@ bigquery.tables.create
 ** Für die NetApp Backup and Recovery BYOL-Lizenzierung benötigen Sie die Seriennummer von NetApp , die Ihnen die Nutzung des Dienstes für die Dauer und Kapazität der Lizenz ermöglicht. link:br-start-licensing.html["Erfahren Sie, wie Sie Ihre BYOL-Lizenzen verwalten"].
 
 
-* Sie benötigen ein Google-Abonnement für den Objektspeicherplatz, in dem Ihre Backups gespeichert werden.
+* Sie benötigen ein Google-Abonnement für den Objektspeicherplatz, auf dem Ihre Backups gespeichert werden.
 
 
 *Unterstützte Regionen*
@@ -188,7 +188,7 @@ Sie müssen die folgenden Anforderungen auf dem System konfigurieren, das eine V
 * Konfigurieren Sie für eine kaskadierte Sicherungsarchitektur die folgenden Einstellungen auf dem _sekundären_ System.
 
 
-Die folgenden ONTAP Cluster-Netzwerkanforderungen sind erforderlich:
+Der ONTAP Cluster muss die folgenden Netzwerkanforderungen erfüllen:
 
 * Der ONTAP -Cluster initiiert für Sicherungs- und Wiederherstellungsvorgänge eine HTTPS-Verbindung über Port 443 vom Intercluster-LIF zu Google Cloud Storage.
 +
@@ -197,7 +197,7 @@ ONTAP liest und schreibt Daten in und aus dem Objektspeicher. Der Objektspeicher
 * ONTAP erfordert eine eingehende Verbindung vom Konsolenagenten zum Cluster-Management-LIF.  Der Konsolenagent kann sich in einer Google Cloud Platform VPC befinden.
 * Auf jedem ONTAP Knoten, der die zu sichernden Volumes hostet, ist ein Intercluster-LIF erforderlich.  Das LIF muss mit dem _IPspace_ verknüpft sein, den ONTAP für die Verbindung mit dem Objektspeicher verwenden soll. https://docs.netapp.com/us-en/ontap/networking/standard_properties_of_ipspaces.html["Erfahren Sie mehr über IPspaces"^] .
 +
-Wenn Sie NetApp Backup and Recovery einrichten, werden Sie nach dem zu verwendenden IPspace gefragt. Sie sollten den IPspace auswählen, mit dem jedes LIF verknüpft ist. Dies kann der „Standard“-IP-Bereich oder ein benutzerdefinierter IP-Bereich sein, den Sie erstellt haben.
+Beim Einrichten von NetApp Backup and Recovery wird die zu verwendende IPspace abgefragt. Es ist die IPspace auszuwählen, der jede LIF zugeordnet ist. Dabei kann es sich um die IPspace „Default“ oder um eine benutzerdefinierte IPspace handeln, die Sie erstellt haben.
 
 * Die Intercluster-LIFs der Knoten können auf den Objektspeicher zugreifen.
 * Für die Speicher-VM, auf der sich die Volumes befinden, wurden DNS-Server konfiguriert.  Erfahren Sie, wie Sie https://docs.netapp.com/us-en/ontap/networking/configure_dns_services_auto.html["Konfigurieren Sie DNS-Dienste für die SVM"^] .

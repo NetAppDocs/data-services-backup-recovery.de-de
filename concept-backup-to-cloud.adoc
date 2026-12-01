@@ -18,7 +18,7 @@ NetApp Backup and Recovery schützt Ihre ONTAP-Workloads mit lokalen Snapshots, 
 
 Eine Workload ist eine logische Gruppierung von Ressourcen innerhalb eines Systems, die als Einheit für Schutz, Verwaltung, Erkennung und Wiederherstellung verwaltet wird. Im Bereich Backup und Recovery ist eine Workload die zu schützende Einheit. Ihre Bedeutung hängt von der Datenquelle ab: In Kubernetes ist eine Workload eine Anwendung, in VM-Umgebungen eine virtuelle Maschine und in Datenbankumgebungen eine Datenbank.
 
-Die Unterstützung für Backup und Recovery ist in allen ONTAP-Systemen bereits integriert, sodass keine zusätzliche Hardware oder Mediengateways benötigt werden. Dies macht Backup-Vorgänge einfach und kosteneffizient. NetApp Console vereinfacht die Implementierung jeder Backup-Strategie, einschließlich des gesamten Spektrums der 3-2-1-Backup-Varianten, ohne dass mehrere Ressourcenmanager oder spezialisiertes Personal erforderlich sind.
+Die Unterstützung für Backup und Recovery ist bereits in alle ONTAP Systeme integriert, sodass keine zusätzliche Hardware oder Media Gateways erforderlich sind. Die integrierte Unterstützung hält Backup Vorgänge einfach und kosteneffizient. NetApp Console vereinfacht die Implementierung jeder Backup Strategie, einschließlich des gesamten Spektrums an 3-2-1-Backup-Varianten, ohne dass mehrere Ressourcenmanager oder spezialisiertes Personal erforderlich sind.
 
 
 
@@ -49,7 +49,7 @@ Verwenden Sie NetApp Backup and Recovery, um die folgenden Ziele zu erreichen:
 ** Schützen Sie Ihre VMware-VMs und Datenspeicher mit NetApp Backup and Recovery.
 ** VMware-Workloads werden bei unterstützten Speicheranbietern gesichert.
 ** Stellen Sie VMware-Daten aus der Cloud wieder im lokalen vCenter wieder her.
-** Sie können die VM an genau demselben Speicherort wiederherstellen, von dem die Sicherung erstellt wurde, oder an einem anderen Speicherort.
+** Die Wiederherstellung der VM erfolgt am selben Ort, an dem das Backup erstellt wurde, oder an einem alternativen Ort.
 ** Verwenden Sie NetApp Backup and Recovery ohne SnapCenter Plug-in for VMware vSphere.
 ** Siehelink:br-use-vmware-protect-overview.html["Schutz von VMware-Workloads"] .
 
@@ -153,9 +153,9 @@ Für alle Workloads ist eine Backup-Lizenz nur für Backup- und Wiederherstellun
 
 Sie können zwischen drei Lizenzoptionen wählen:
 
-* *Bring Your Own License (BYOL)*: Erwerben Sie eine laufzeitbasierte (1, 2 oder 3 Jahre) und kapazitätsbasierte (in 1-TiB-Schritten) Lizenz von NetApp.  Geben Sie die angegebene Seriennummer in der NetApp Console ein, um das Gerät zu aktivieren.  Die Lizenz deckt alle Quellsysteme in Ihrer Organisation ab.  Eine Verlängerung ist erforderlich, wenn die Laufzeit oder die Kapazitätsgrenze erreicht ist.
+* *Bring Your Own License (BYOL)*: Erwerb einer laufzeitbasierten (ein, zwei oder drei Jahre) und kapazitätsbasierten Lizenz (in 1-TiB-Schritten) von NetApp. Eingabe der bereitgestellten Seriennummer in die NetApp Console zur Aktivierung. Die Lizenz deckt alle Quellsysteme in Ihrem Unternehmen ab. Eine Verlängerung ist erforderlich, sobald die Laufzeit oder die Kapazitätsgrenze erreicht ist.
 * *Pay As You Go (PAYGO)*: Das Abonnement erfolgt über den Marktplatz Ihres Cloud-Anbieters, und die Abrechnung pro GiB gesicherter Daten erfolgt monatlich. Es ist keine Vorauszahlung erforderlich. Bei der ersten Anmeldung ist eine 30-tägige kostenlose Testphase verfügbar. Weitere Informationen enthält  https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html#use-a-netapp-backup-and-recovery-paygo-subscription["Nutzen Sie ein NetApp Backup and Recovery -PAYGO-Abonnement"].
-* *Laufzeitvertrag*: Verfügbar über die AWS- und Azure-Marktplätze für 6 Monate oder in jährlichen Schritten. Zwei Jahresverträge sind verfügbar:
+* *Laufzeitvertrag*: Verfügbar über die AWS- und Azure-Marktplätze für sechs Monate oder in jährlichen Schritten. Zwei Jahresverträge sind verfügbar:
 +
 ** *Cloud-Backup*: Sichert Cloud Volumes ONTAP und lokale ONTAP Daten.
 ** *CVO Professional*: Bündelt Cloud Volumes ONTAP und NetApp Backup and Recovery mit unbegrenzten Backups für Cloud Volumes ONTAP -Volumes (die Backup-Kapazität wird nicht auf die Lizenz angerechnet).
@@ -207,7 +207,7 @@ NetApp Backup and Recovery schützt die folgenden Arten von Workloads:
 * Google Cloud Storage (nur ONTAP Volumes und Kubernetes Workloads)
 * StorageGRID
 * ONTAP S3
-* S3-kompatibler Speicher (nur ONTAP Volumes Workloads)
+* S3-kompatibler Storage (nur ONTAP Volumes Workloads)
 
 
 
@@ -229,7 +229,7 @@ NOTE: Auch die Übertragung vom Primär- zum Objektspeicher wird unterstützt, n
 [[where-backups-reside-in-object-store-locations]]
 === Wo sich Backups in Objektspeicherorten befinden
 
-Sicherungskopien werden in einem Objektspeicher gespeichert, den die NetApp Console in Ihrem Cloud-Konto erstellt. Es gibt einen Objektspeicher pro Cluster oder System, und die Console benennt den Objektspeicher wie folgt: `netapp-backup-clusteruuid`. Dieser Objektspeicher sollte nicht gelöscht werden.
+Sicherungskopien werden in einem Objektspeicher gespeichert, den die NetApp Console in Ihrem Cloud-Konto erstellt. Die Console benennt den Objektspeicher wie folgt: `netapp-backup-clusteruuid`. Dieser Objektspeicher sollte nicht gelöscht werden.
 
 * In AWS ermöglicht die NetApp Console die https://docs.aws.amazon.com/AmazonS3/latest/dev/access-control-block-public-access.html["Amazon S3-Funktion „Öffentlichen Zugriff blockieren“"^] auf dem S3-Bucket.
 * In Azure verwendet die NetApp Console eine neue oder vorhandene Ressourcengruppe mit einem Speicherkonto für den Blob-Container. Die Console https://docs.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent["blockiert den öffentlichen Zugriff auf Ihre Blob-Daten"] ist standardmäßig aktiviert.

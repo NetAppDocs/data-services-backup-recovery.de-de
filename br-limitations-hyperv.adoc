@@ -23,8 +23,22 @@ Aktuelle Einschränkungen und nicht unterstützte Aktionen für Hyper-V-Workload
 
 NetApp Backup and Recovery unterstützt diese Aktionen für Hyper-V-Workloads nicht:
 
-* In der Backup and Recovery-Vorabversion für die lokale Bereitstellung der NetApp Console werden Backups in Objektspeicher nur für ONTAP S3 und StorageGRID Ziele unterstützt. Backup-Archivierung ist in dieser Vorabversion nicht unterstützt.
-* NetApp Backup and Recovery unterstützt derzeit nicht den Schutz von Hyper-V-LUNs, die auf FlexGroup Volumes gehostet werden.
+* NetApp Backup and Recovery unterstützt den Schutz von Hyper-V-LUNs nicht, die auf FlexGroup Volumes gehostet werden.
 * Es ist nicht möglich, Ressourcengruppen mit VMs von mehreren Hyper-V-Hosts zu erstellen.
 * Unabhängig von der Einstellung „Prozessorkompatibilität“ in Hyper-V können Sie keine VMs oder VM-Daten zwischen Systemen mit unterschiedlichen CPU-Herstellern (Intel zu AMD oder umgekehrt) wiederherstellen. Diese Einstellung unterstützt nur die Kompatibilität zwischen verschiedenen Generationen desselben Herstellers (z. B. Intel zu Intel oder AMD zu AMD).
+* S3-kompatibler Objektspeicher wird für Hyper-V-Workloads nicht unterstützt.
+
+
+
+
+[[object-storage-limitations-in-netapp-console-local-deployment]]
+== Einschränkungen des Objektspeichers im lokalen Deployment von NetApp Console
+
+Bei einem lokalen Deployment von NetApp Console können Sie Workloads in Amazon S3, Azure Blob storage, StorageGRID, ONTAP S3 und S3-kompatiblen Objektspeicher sichern. Es gelten die folgenden Einschränkungen für Objektspeicher:
+
+* Google Cloud Storage wird nicht als Backup-Ziel unterstützt.
+* S3-kompatibler Objektspeicher wird nur für ONTAP Volumes und Kubernetes-Workloads unterstützt.
+* DataLock und Archivierung werden für Backups in S3-kompatiblen Objektspeichern nicht unterstützt.
+* Für S3-kompatiblen Objektspeicher erstellt Backup and Recovery den Bucket. Sie können keinen vorhandenen Bucket verwenden oder Verschlüsselungsoptionen auf Bucket-Ebene festlegen.
+* MetroCluster Konfigurationen werden mit S3-kompatiblem Objektspeicher nicht unterstützt.
 

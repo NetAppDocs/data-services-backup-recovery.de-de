@@ -16,16 +16,15 @@ summary: Übersicht über nicht unterstützte Aktionen, nicht unterstützte Konf
 [role="lead"]
 Die aktuellen Einschränkungen für KVM-Workloads in NetApp Backup and Recovery werden dargestellt.
 
-Die folgenden nicht unterstützten Aktionen und Konfigurationen gelten für KVM-Workloads in NetApp Backup and Recovery:
+Diese nicht unterstützten Aktionen und Konfigurationen gelten für KVM-Workloads in NetApp Backup and Recovery.
 
 
 
 [[unsupported-actions]]
 == Nicht unterstützte Aktionen
 
-Folgende Aktionen werden nicht unterstützt:
+Diese Aktionen werden nicht unterstützt:
 
-* In der Backup and Recovery-Vorabversion für die lokale Bereitstellung der NetApp Console werden Backups in Objektspeicher nur für ONTAP S3 und StorageGRID Ziele unterstützt. Backup-Archivierung ist in dieser Vorabversion nicht unterstützt.
 * Klonen, Mounten oder Unmounten von VMs
 * Schützen Sie im SAN gespeicherte VMs
 * Anwendungen schützen
@@ -37,13 +36,28 @@ Folgende Aktionen werden nicht unterstützt:
 [[unsupported-configurations]]
 == Nicht unterstützte Konfigurationen
 
-Die folgenden Konfigurationen werden nicht unterstützt:
+Diese Konfigurationen werden nicht unterstützt:
 
 * Rollenbasierte Zugriffskontrolle (RBAC)
 * Direkt an den KVM-Host angeschlossene Festplatten
 * Datenträger, die sich über mehrere NFS-Mount-Punkte oder Freigaben erstrecken
 * RAW-Festplattenformat
 * Andere Speicherpooltypen als NetFS (nur NetFS wird unterstützt)
+* S3-kompatibler Objektspeicher
+
+
+
+
+[[object-storage-limitations-in-netapp-console-local-deployment]]
+== Einschränkungen des Objektspeichers im lokalen Deployment von NetApp Console
+
+Bei einem lokalen Deployment von NetApp Console können Sie Workloads in Amazon S3, Azure Blob storage, StorageGRID, ONTAP S3 und S3-kompatiblen Objektspeicher sichern. Es gelten die folgenden Einschränkungen für Objektspeicher:
+
+* Google Cloud Storage wird nicht als Backup-Ziel unterstützt.
+* S3-kompatibler Objektspeicher wird nur für ONTAP Volumes und Kubernetes-Workloads unterstützt.
+* DataLock und Archivierung werden für Backups in S3-kompatiblen Objektspeichern nicht unterstützt.
+* Für S3-kompatiblen Objektspeicher erstellt Backup and Recovery den Bucket. Sie können keinen vorhandenen Bucket verwenden oder Verschlüsselungsoptionen auf Bucket-Ebene festlegen.
+* MetroCluster Konfigurationen werden mit S3-kompatiblem Objektspeicher nicht unterstützt.
 
 
 
@@ -51,7 +65,7 @@ Die folgenden Konfigurationen werden nicht unterstützt:
 [[troubleshooting-notes]]
 == Hinweise zur Fehlerbehebung
 
-Folgendes ist zu beachten, wenn KVM-Workloads mit NetApp Backup and Recovery verwendet werden.
+Für die Verwendung von KVM-Workloads mit NetApp Backup and Recovery gelten diese Hinweise.
 
 * Backups können fehlschlagen, wenn der QEMU Guest Agent nicht in einer geschützten VM ausgeführt wird. Um dieses Problem zu vermeiden, muss sichergestellt sein, dass der  `qemu-guest-agent` Daemon auf der VM läuft, bevor das Backup gestartet wird.
 

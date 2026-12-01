@@ -14,7 +14,7 @@ summary: Einrichtung von Backup-Zielen und Konfiguration von S3-Berechtigungen f
 [role="lead"]
 Einen externen Speicherort wie StorageGRID, AWS oder Azure vorbereiten und die erforderlichen Berechtigungen konfigurieren, sodass dieser als Backup-Ziel genutzt werden kann.
 
-Bevor Sie beginnen, überprüfen Sielink:concept-start-prereq.html["Voraussetzungen"] um sicherzustellen, dass Ihre Umgebung bereit ist.
+Vor Beginn können Sie link:concept-start-prereq.html["Voraussetzungen"] heranziehen, um zu bestätigen, dass Ihre Umgebung bereit ist.
 
 
 
@@ -59,17 +59,22 @@ Nach der Konfiguration des Sicherungsziels selbst wird es in NetApp Backup and R
 
 Sie müssen zwei Sätze von AWS S3-Berechtigungen konfigurieren:
 
-* Berechtigungen für den Konsolenagenten zum Erstellen und Verwalten des S3-Buckets.
+* Berechtigungen zum Erstellen und Managen des S3-Buckets. In NetApp Console sind diese Berechtigungen dem Console agent zugeordnet. In der lokalen Deployment von NetApp Console, die keinen Console agent verwendet, sind diese Berechtigungen den AWS-Anmeldeinformationen zugeordnet, die Sie zu NetApp Console local deployment hinzufügen.
 * Berechtigungen für den lokalen ONTAP Cluster, damit dieser Daten aus dem S3-Bucket lesen und schreiben kann.
 
 
 .Schritte
-. Voraussetzung ist, dass der Console Agent über die erforderlichen Berechtigungen verfügt. Einzelheiten finden sich unter https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-aws.html["Richtlinienberechtigungen für die NetApp Console"].
+. Es muss sichergestellt sein, dass die Berechtigungen zum Erstellen und Managen des S3-Buckets vorhanden sind:
++
+** *NetApp Console*: Voraussetzung ist, dass der Console Agent über die erforderlichen Berechtigungen verfügt. Details finden Sie unter  https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-aws.html["Richtlinienberechtigungen für die NetApp Console"].
+** *NetApp Console lokales Deployment*: Hinzufügen Ihrer AWS-Anmeldeinformationen zum NetApp Console lokalen Deployment sowie Bestätigung, dass der AWS-Benutzer über die erforderlichen Berechtigungen verfügt. Die Berechtigungsliste ist unter link:prev-ontap-backup-onprem-aws.html#requirements-for-netapp-console-local-deployment["Anforderungen für das lokale Deployment von NetApp Console"] aufgeführt.
 +
 
 NOTE: Wenn Sie Backups in AWS China-Regionen erstellen, müssen Sie den AWS-Ressourcennamen „arn“ unter allen _Resource_-Abschnitten in den IAM-Richtlinien von „aws“ in „aws-cn“ ändern. Beispiel: `arn:aws-cn:s3:::netapp-backup-*` .
 
-. Beim Aktivieren des Dienstes fordert der Backup-Assistent Sie zur Eingabe eines Zugriffsschlüssels und eines geheimen Schlüssels auf. Diese Anmeldedaten werden an den ONTAP Cluster übermittelt, damit ONTAP Daten im S3-Bucket sichern und wiederherstellen kann. Dazu müssen Sie einen IAM-Benutzer mit den folgenden Berechtigungen erstellen.
+
+
+. Bei der Aktivierung des Dienstes werden Sie vom Backup-Assistenten zur Eingabe eines Zugriffsschlüssels und eines geheimen Schlüssels aufgefordert. Diese Anmeldeinformationen werden an den ONTAP Cluster übermittelt, damit ONTAP Daten im S3-Bucket sichern und wiederherstellen kann. Für die Bereitstellung dieser Anmeldeinformationen benötigen Sie einen IAM-Benutzer mit den folgenden Berechtigungen.
 +
 Siehe  https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user.html["AWS-Dokumentation: Erstellen einer Rolle zum Delegieren von Berechtigungen an einen IAM-Benutzer"^].
 

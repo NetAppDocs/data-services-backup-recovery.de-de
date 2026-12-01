@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: br-use-kvm-protect-overview.html 
 keywords: backing up, restoring, back up, backup, restore, cloud volumes ontap, aws, azure, s3, blob, google cloud, storagegrid, back up volumes, cloud backup, restore volumes, cost, on-premises ontap, onprem, applications, virtual machines, backup and recovery 
-summary: Schutz von KVM-VMs aus lokalen ONTAP-Systemen in Amazon Web Services, Microsoft Azure, Google Cloud Platform und StorageGRID mit NetApp Backup and Recovery. 
+summary: KVM-VMs und Storage Pools aus lokalen ONTAP Systemen lassen sich mit NetApp Backup and Recovery bei Cloud-Anbietern sichern und wiederherstellen. 
 ---
 = KVM-Schutzworkflow mit NetApp Backup und Recovery
 :hardbreaks:
@@ -21,7 +21,7 @@ Ihre KVM-Hosts und VMs müssen von einer Plattform wie Apache CloudStack verwalt
 Mit NetApp Backup and Recovery lässt sich eine 3-2-1-Schutzstrategie implementieren, bei der drei Kopien der Quelldaten auf zwei verschiedenen Storage-Systemen sowie eine Kopie in der Cloud vorhanden sind. Die Vorteile des 3-2-1-Ansatzes sind:
 
 * Mehrere Datenkopien schützen vor internen und externen Cybersicherheitsbedrohungen.
-* Die Verwendung verschiedener Medientypen unterstützt die Wiederherstellung, falls ein Typ ausfällt.
+* Unterschiedliche Medientypen helfen Ihnen bei der Wiederherstellung, falls ein Typ ausfällt.
 * Sie können die Wiederherstellung schnell von der Vor-Ort-Kopie durchführen und die Offsite-Kopien verwenden, wenn die Vor-Ort-Kopie kompromittiert ist.
 
 

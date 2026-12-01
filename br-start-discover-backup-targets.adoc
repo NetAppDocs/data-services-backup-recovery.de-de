@@ -25,6 +25,9 @@ Vor der Verwendung von NetApp Backup and Recovery ist die Konfiguration Ihrer Si
 
 Sie können diese Ziele automatisch ermitteln oder manuell hinzufügen.
 
+
+NOTE: NetApp Console lokales Deployment unterstützt Google Cloud Storage nicht als Backup-Ziel. Die Option *GCP* ist im Console lokalen Deployment nicht verfügbar.
+
 Geben Sie die Zugangsdaten für das Speicherkonto an. NetApp Backup and Recovery verwendet diese Zugangsdaten, um den Zugriff auf Ihre Backup-Ziel-Buckets zu ermitteln und zu überprüfen.
 
 .Bevor Sie beginnen
@@ -119,7 +122,7 @@ Manuell einen Bucket zu einem externen Backup-Ziel hinzufügen, anstatt NetApp B
 
 *** *Versionierung*: Wählen Sie diese Option, um die Versionierung für den S3-Bucket zu aktivieren.  Durch die Versionierung können Sie mehrere Versionen von Objekten im Bucket behalten, was für Sicherungs- und Wiederherstellungszwecke nützlich sein kann.
 *** *Tags*: Wählen Sie Tags für den S3-Bucket aus.  Tags sind Schlüssel-Wert-Paare, die zum Organisieren und Verwalten Ihrer S3-Ressourcen verwendet werden können.
-*** *Verschlüsselung*: Wählen Sie die Art der Verschlüsselung für den S3-Bucket aus.  Zur Auswahl stehen entweder von AWS S3 verwaltete Schlüssel oder AWS Key Management Service-Schlüssel.  Wenn Sie AWS Key Management Service-Schlüssel auswählen, müssen Sie die Schlüssel-ID angeben.
+*** *Verschlüsselung*: Mit dieser Option wählen Sie den Verschlüsselungstyp für den S3-Bucket aus. Zur Auswahl stehen entweder von AWS S3 verwaltete Schlüssel oder AWS Key Management Service Schlüssel. Wenn Sie AWS Key Management Service Schlüssel auswählen, müssen Sie die Schlüssel-ID angeben.
 
 
 ** Für Azure:
