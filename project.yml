@@ -192,7 +192,7 @@ sidebar:
           url: "/br-use-hyperv-restore.html"
         - title: Hyper-V-Dateien und -Ordner wiederherstellen
           url: "/br-use-hyper-v-restore-guest-files-and-folders.html"
-    - title: Oracle Database-Workloads schützen (Preview)
+    - title: Oracle Database-Workloads schützen
       entries:
       - title: Übersicht über den Schutz von Oracle Database-Workloads
         url: "/br-use-oracle-protect-overview.html"

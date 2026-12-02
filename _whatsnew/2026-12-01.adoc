@@ -34,3 +34,12 @@ In dieser Version f체hrt NetApp Backup and Recovery die folgende Verbesserung f�
 
 
 Weitere Informationen zum Schutz von Kubernetes-Workloads finden Sie unter  https://docs.netapp.com/us-en/data-services-backup-recovery/br-use-kubernetes-protect-overview.html["Informationen zum Schutz von Kubernetes Workloads mit NetApp Backup and Recovery"^].
+
+
+
+[[oracle-database-workloads-supported-in-general-availability-ga]]
+=== In General Availability (GA) unterst체tzte Oracle Database Workloads
+
+Die Unterst체tzung f체r Oracle Database Workloads befindet sich nicht mehr im Preview-Status und ist nun in NetApp Backup and Recovery allgemein verf체gbar (GA).
+
+Weitere Informationen zum Schutz von Oracle Database-Workloads finden Sie unter  https://docs.netapp.com/us-en/data-services-backup-recovery/br-use-oracle-protect-overview.html["Informationen zum Schutz von Oracle Database Workloads mit NetApp Backup and Recovery"^].

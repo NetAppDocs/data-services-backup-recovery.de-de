@@ -84,7 +84,7 @@ indexpage:
       url: "/br-use-hyperv-backup.html"
     - title: Wiederherstellen von Hyper-V-Workloads
       url: "/br-use-hyperv-restore.html"
-  - title: Oracle Database-Workloads schützen (Preview)
+  - title: Oracle Database-Workloads schützen
     links:
     - title: Übersicht über den Schutz von Oracle Database-Workloads
       url: "/br-use-oracle-protect-overview.html"

@@ -19,7 +19,6 @@ Die Lizenzierung für NetApp Backup and Recovery in NetApp Console oder im lokal
 Ein paar Anmerkungen zur Funktionsweise von Lizenzen:
 
 * Für alle Workloads fallen nur Gebühren für den Schutz in Object Storage an (z. B. bei Verwendung der 3-2-1-Backup-Architekturen oder von Disk zu Object Storage). Lokale Snapshots und die Replikation auf ONTAP Secondary Storage sind kostenlos.
-* Für Oracle Database Workloads ist keine Lizenz erforderlich, da sie sich im Preview-Status befinden.
 * Bei der Verwendung von ONTAP Volumes Workloads können Sie Volumes ohne Lizenz identifizieren und wiederherstellen. Wenn Sie Volumes jedoch zum Schutz (zur Sicherung) in Objekt-Storage benötigen, müssen Sie eine Lizenz erwerben.
 * Wenn Sie Backup and Recovery mit NetApp Console lokaler Bereitstellung verwenden, kann ausschließlich eine Bring-Your-Own-License-(BYOL)-Lizenz erworben werden.
 * Die Bring-Your-Own-License (BYOL) von NetApp Backup and Recovery ist eine Floating-Lizenz, die Sie auf allen Systemen verwenden können, die mit Ihrer NetApp Console -Organisation oder Ihrem NetApp Console-Konto verknüpft sind.  Wenn Ihnen also durch eine vorhandene BYOL-Lizenz ausreichend Sicherungskapazität zur Verfügung steht, müssen Sie keine weitere BYOL-Lizenz erwerben.

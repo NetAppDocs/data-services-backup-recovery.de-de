@@ -58,6 +58,15 @@ Weitere Informationen zum Schutz von Kubernetes-Workloads finden Sie unter  http
 
 
 
+[[oracle-database-workloads-supported-in-general-availability-ga]]
+=== In General Availability (GA) unterstützte Oracle Database Workloads
+
+Die Unterstützung für Oracle Database Workloads befindet sich nicht mehr im Preview-Status und ist nun in NetApp Backup and Recovery allgemein verfügbar (GA).
+
+Weitere Informationen zum Schutz von Oracle Database-Workloads finden Sie unter  https://docs.netapp.com/us-en/data-services-backup-recovery/br-use-oracle-protect-overview.html["Informationen zum Schutz von Oracle Database Workloads mit NetApp Backup and Recovery"^].
+
+
+
 [[23-november-2026]]
 == 23. November 2026
 

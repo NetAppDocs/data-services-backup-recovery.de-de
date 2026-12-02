@@ -16,7 +16,7 @@ summary: Vor der Verwendung von NetApp Backup und Recovery empfiehlt sich eine P
 [role="lead"]
 Die aktuellen Einschränkungen und nicht unterstützten Aktionen für Oracle Database Workloads in NetApp Backup and Recovery werden aufgeführt.
 
-Die folgenden Aktionen werden für Oracle Database-Workloads in der Vorabversion von NetApp Backup and Recovery nicht unterstützt:
+Die folgenden Aktionen werden für Oracle-Datenbank-Workloads in NetApp Backup and Recovery nicht unterstützt:
 
 * Nach einer unvollständigen Wiederherstellung durch das Wiederherstellen einer Datenbank auf einen bestimmten Zeitpunkt oder SCN muss, falls später eine Wiederherstellung auf einen Zeitpunkt vor dieser Wiederherstellung erforderlich ist, in den Einstellungen für das Wiederherstellungsziel auch *Kontrolldateien* ausgewählt werden. Ohne die Wiederherstellung der Kontrolldatei kann die Datenbank nicht auf einen Zeitpunkt vor der vorherigen unvollständigen Wiederherstellung wiederhergestellt werden.
 * Offline-Backups

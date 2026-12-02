@@ -37,7 +37,7 @@ Es wird eine Liste mit Wiederherstellungspunkten für diese Datenbank angezeigt.
 . Führen Sie im angezeigten Dialogfeld die folgenden Schritte aus:
 +
 .. Wählen Sie aus der Liste den Host aus, der den Wiederherstellungspunkt mounten soll.
-.. Wählen Sie den Speicherort aus, den Backup and Recovery zum Bereitstellen des Wiederherstellungspunkts verwenden soll.  Für die Vorabversion wird das Mounten aus dem Objektspeicher nicht unterstützt.
+.. Hier wird festgelegt, welchen Speicherort Backup and Recovery zum Einhängen des Wiederherstellungspunkts verwendet. Ein Einhängen aus dem Objektspeicher ist nicht möglich.
 +
 Der Mount-Pfad, den Backup und Recovery verwenden soll, wird angezeigt.
 
