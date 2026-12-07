@@ -172,6 +172,9 @@ Sie können zwischen drei Lizenzoptionen wählen:
 
 
 
+
+NOTE: Cloud Volumes ONTAP unterstützt ein link:https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-onboard-cvo-aws-marketplace.html#subscribe-to-the-standalone-cloud-volumes-ontap-offering-in-aws-marketplace["eigenständiger Eintrag"] im AWS Marketplace. Mit dieser Lizenz können Sie PAYGO oder eine feste Laufzeit von sechs oder zwölf Monaten abonnieren. Weitere Informationen sind unter link:br-start-licensing.html["Lizenzierung einrichten"] verfügbar.
+
 Wenn Sie die Google Cloud Platform nutzen, fordern Sie ein individuelles Angebot von NetApp an und wählen Sie Ihren Tarif während der Aktivierung im Google Cloud Marketplace aus.
 
 link:br-start-licensing.html["Erfahren Sie, wie Sie Lizenzen einrichten"].
