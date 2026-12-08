@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-backup-to-cloud.html 
 keywords: backing up, restoring, back up, backup, restore, cloud volumes ontap, aws, azure, s3, blob, google cloud, storagegrid, back up volumes, cloud backup, restore volumes, cost, on-premises ontap, onprem, applications, virtual machines, backup and recovery 
-summary: Informationen dazu, wie NetApp Backup and Recovery ONTAP Workloads schützt, einschließlich Volumes, Datenbanken, virtueller Maschinen und Kubernetes-Applikationen, mit unterstützten Zielen, Lizenzierung und Kosten. 
+summary: Es wird erläutert, wie NetApp Backup and Recovery ONTAP-Volumes, Datenbanken, virtuelle Maschinen und Kubernetes-Anwendungen schützt, einschließlich unterstützter Ziele, Lizenzierung und Kosten. 
 ---
 = Erfahren Sie mehr über NetApp Backup and Recovery
 :hardbreaks:
@@ -25,7 +25,7 @@ Die Unterstützung für Backup und Recovery ist bereits in alle ONTAP Systeme in
 [[what-you-can-do-with-netapp-backup-and-recovery]]
 == Was Sie mit NetApp Backup and Recovery tun können
 
-Verwenden Sie NetApp Backup and Recovery, um die folgenden Ziele zu erreichen:
+Mit NetApp Backup and Recovery lassen sich diese Workloads schützen und wiederherstellen:
 
 * * ONTAP -Volumen-Workloads*:
 +
@@ -185,7 +185,7 @@ link:br-start-licensing.html["Erfahren Sie, wie Sie Lizenzen einrichten"].
 == Unterstützte Workloads, Systeme und Sicherungsziele
 
 .Unterstützte Arbeitslasten
-NetApp Backup and Recovery schützt die folgenden Arten von Workloads:
+NetApp Backup and Recovery schützt diese Arten von Workloads:
 
 * ONTAP -Volumes
 * Microsoft SQL Server-Instanzen und -Datenbanken werden auf physischen Festplatten und VMware Virtual Machine Disks (VMDK) über VMFS oder NFS gespeichert.
@@ -258,8 +258,8 @@ Wenn Sie mehrere Konsolenagenten in derselben NetApp Console haben, zeigt jeder 
 [[terms-for-netapp-backup-and-recovery]]
 == Bedingungen für NetApp Backup and Recovery
 
-Es kann für Sie von Vorteil sein, einige Begriffe im Zusammenhang mit dem Schutz zu verstehen.
+Das Verständnis dieser Begriffe hilft Ihnen, Ihre Workloads zu schützen.
 
 * *Schutz*: Schutz in NetApp Backup and Recovery bedeutet, sicherzustellen, dass Snapshots und unveränderliche Backups regelmäßig mithilfe von Schutzrichtlinien in einer anderen Sicherheitsdomäne erfolgen.
-* *Workload*: Ein Workload in NetApp Backup and Recovery kann ONTAP -Volumes, Microsoft SQL Server-Instanzen und -Datenbanken, VMware-VMs und -Datenspeicher oder Kubernetes-Cluster und -Anwendungen umfassen.
+* *Workload*: Ein Workload in NetApp Backup and Recovery kann ONTAP Volumes, Microsoft SQL Server Instanzen und Datenbanken, VMware VMs und Datastores oder Kubernetes Cluster und Anwendungen umfassen.
 

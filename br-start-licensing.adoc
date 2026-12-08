@@ -20,7 +20,7 @@ Ein paar Anmerkungen zur Funktionsweise von Lizenzen:
 
 * Für alle Workloads fallen nur Gebühren für den Schutz in Object Storage an (z. B. bei Verwendung der 3-2-1-Backup-Architekturen oder von Disk zu Object Storage). Lokale Snapshots und die Replikation auf ONTAP Secondary Storage sind kostenlos.
 * Bei der Verwendung von ONTAP Volumes Workloads können Sie Volumes ohne Lizenz identifizieren und wiederherstellen. Wenn Sie Volumes jedoch zum Schutz (zur Sicherung) in Objekt-Storage benötigen, müssen Sie eine Lizenz erwerben.
-* Wenn Sie Backup and Recovery mit NetApp Console lokaler Bereitstellung verwenden, kann ausschließlich eine Bring-Your-Own-License-(BYOL)-Lizenz erworben werden.
+* Wenn Sie Backup and Recovery mit lokalem Deployment von NetApp Console verwenden, können Sie nur eine Bring-your-own-license (BYOL) erwerben.
 * Die Bring-Your-Own-License (BYOL) von NetApp Backup and Recovery ist eine Floating-Lizenz, die Sie auf allen Systemen verwenden können, die mit Ihrer NetApp Console -Organisation oder Ihrem NetApp Console-Konto verknüpft sind.  Wenn Ihnen also durch eine vorhandene BYOL-Lizenz ausreichend Sicherungskapazität zur Verfügung steht, müssen Sie keine weitere BYOL-Lizenz erwerben.
 * Bei Verwendung einer BYOL-Lizenz mit NetApp Console ist zusätzlich ein PAYGO-Abonnement erforderlich. Falls Sie mehr Daten sichern, als Ihre BYOL-Lizenz erlaubt, oder falls die Laufzeit Ihrer Lizenz abläuft, wird die Datensicherung über Ihr PAYGO-Abonnement ohne Serviceunterbrechung fortgesetzt.
 * Beim Sichern von On-Premises ONTAP Daten in StorageGRID wird eine BYOL-Lizenz benötigt, für den Speicherplatz des Cloud-Anbieters fallen jedoch keine Kosten an.
@@ -65,7 +65,7 @@ Sie können die kostenlose Testphase für eine Workload jederzeit auf der Starts
 [[use-a-byol-license]]
 === Eine BYOL-Lizenz verwenden
 
-Bring-your-own-Lizenzen von NetApp bieten Laufzeiten von 1, 2 oder 3 Jahren. Es fallen nur Kosten für die Daten an, die in Objektspeicher geschützt werden, berechnet anhand der genutzten logischen Kapazität (_before_ jeglicher Effizienzsteigerungen) der Quell-Workloads, die in Objektspeicher gesichert werden. Für ONTAP Volumes wird diese Kapazität auch als Front-End Terabytes (FETB) bezeichnet. Daten, die nur durch lokale Snapshots oder Replizierung auf sekundären ONTAP Storage geschützt sind, werden nicht auf die lizenzierte Kapazität angerechnet.
+Bring-your-own-Lizenzen von NetApp bieten Laufzeiten von einem, zwei oder drei Jahren. Sie zahlen nur für die Daten, die Sie in Objekt-Storage schützen. Die Berechnung erfolgt auf Grundlage der genutzten logischen Kapazität (_vor_ jeglichen Effizienzsteigerungen) der Quell-Workloads, die in Objekt-Storage gesichert werden. Bei ONTAP Volumes wird diese Kapazität auch als Front-End Terabytes (FETB) bezeichnet. Daten, die nur durch lokale Snapshots oder Replikation in sekundäres ONTAP Storage geschützt sind, werden nicht auf Ihre lizenzierte Kapazität angerechnet.
 
 Die BYOL-Lizenz für NetApp Backup and Recovery ist eine Floating-Lizenz, deren Gesamtkapazität von allen Systemen gemeinsam genutzt wird, die Ihrem NetApp Console Unternehmen oder Konto zugeordnet sind. Für ONTAP Volumes lässt sich der benötigte Speicherplatz grob abschätzen, indem der CLI-Befehl `volume show -fields logical-used-by-afs` für die Volumes ausgeführt wird, die im Objektspeicher gesichert werden sollen.
 

@@ -51,7 +51,7 @@ Einzelheiten zum lokalen Deployment von NetApp Console finden Sie im https://doc
 
 In dieser Version führt NetApp Backup and Recovery die folgende Verbesserung für Kubernetes-Workloads ein:
 
-* *GA-Unterstützung für physisch bzw. logisch isolierte Ressourcen*: Wenn Sie NetApp Backup and Recovery in einem lokalen Deployment von NetApp Console ausführen, können Sie physisch bzw. logisch isolierte Kubernetes-Ressourcen identifizieren, schützen und wiederherstellen. Diese Funktion befindet sich nicht mehr in der Vorschau und ist jetzt für diese Version allgemein verfügbar.
+* *GA-Support für physisch bzw. logisch isolierte Ressourcen*: Wenn Sie NetApp Backup and Recovery in NetApp Console im lokalen Deployment ausführen, können Sie physisch bzw. logisch isolierte Kubernetes-Ressourcen identifizieren, schützen und wiederherstellen. Diese Funktion ist nicht mehr in der Vorschau und ist jetzt für diese Version allgemein verfügbar.
 
 
 Weitere Informationen zum Schutz von Kubernetes-Workloads finden Sie unter  https://docs.netapp.com/us-en/data-services-backup-recovery/br-use-kubernetes-protect-overview.html["Informationen zum Schutz von Kubernetes Workloads mit NetApp Backup and Recovery"^].
